@@ -9,7 +9,7 @@ function showSlide(index) {
   const trackBox = carousel.getBoundingClientRect();
   const slideBox = slides[next].getBoundingClientRect();
   const offset = slideBox.left - trackBox.left + carousel.scrollLeft - (carousel.clientWidth - slides[next].clientWidth) / 2;
-  carousel.scrollTo({ left: offset, behavior: "smooth" });
+  carousel.scrollTo({ left: offset });
   setActiveSlide(next);
 }
 

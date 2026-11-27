@@ -5,7 +5,7 @@ const output = path.join(root, 'dist');
 if (path.dirname(output) !== root || path.basename(output) !== 'dist') throw new Error('Destino de build inválido');
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output);
-const extensions = new Set(['.html', '.css', '.js', '.webmanifest', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico']);
+const extensions = new Set(['.html', '.css', '.js', '.webmanifest', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico', '.woff2', '.txt']);
 function copy(relative) {
   const source = path.join(root, relative);
   const info = fs.lstatSync(source);

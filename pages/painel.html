@@ -3,23 +3,26 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1f6b3b"><meta name="robots" content="noindex">
-  <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/images/logo.png"><link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icons/favicon.png"><link rel="apple-touch-icon" href="../assets/icons/suquinhos-180.png">
   <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/panel.css">
   <title>Painel da família | Suquinhos Santos</title><script src="../js/panel.js" defer></script>
 </head>
 <body>
-  <header class="site-header"><a class="brand" href="../index.html"><img src="../assets/images/logo.png" alt=""><span>Suquinhos Santos</span></a><a href="../index.html">Ver cardápio</a></header>
+  <header class="site-header"><a class="brand" href="../index.html"><img src="../assets/images/logo.png" alt=""><span>Suquinhos Santos</span></a><a class="button panel-menu-link" href="../index.html">Voltar</a></header>
   <main class="panel-main">
     <section id="login-section" class="login-card" aria-labelledby="login-title">
-      <p class="eyebrow">Área da família</p><h1 id="login-title">Vamos cuidar dos suquinhos?</h1>
-      <p>Entre para acompanhar as encomendas e o caixa.</p>
+      <div class="login-brand">
+        <img src="../assets/images/logo-cabecalho.png" width="192" height="139" alt="">
+        <h1 id="login-title">Área da família</h1>
+      </div>
+      <p class="login-intro">Entre para acompanhar as encomendas, as entregas e o caixa.</p>
       <p id="connection-status" role="status">Conferindo a conexão…</p>
       <form id="login-form">
         <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="username" maxlength="254" required>
         <label for="password">Senha</label><div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required><button class="password-toggle" id="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false" aria-controls="password"><svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.2 12s3.5-6 9.8-6 9.8 6 9.8 6-3.5 6-9.8 6-9.8-6-9.8-6Z"></path><circle cx="12" cy="12" r="3"></circle><path class="eye-slash" d="m4 4 16 16"></path></svg></button></div>
         <button class="button" id="login-button" type="submit" disabled>Entrar</button>
       </form>
-      <p class="muted">Acesso somente para familiares autorizados. Para recuperar o acesso, fale com o responsável pelo aplicativo.</p>
+      <p class="login-help">Esqueceu a senha? Fale com o responsável pelo aplicativo.</p>
       <noscript><p>Ative o JavaScript para entrar no painel.</p></noscript>
     </section>
 

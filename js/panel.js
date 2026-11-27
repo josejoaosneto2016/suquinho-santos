@@ -160,7 +160,7 @@ window.addEventListener('pageshow', event => { if (event.persisted) { showLogin(
 async function start() {
   try {
     const health = await api('/api/health');
-    if (!health.configured) { connectionStatus.textContent = 'Login indisponível: falta configurar a conexão com o Supabase no arquivo local .env.local. Depois de configurar SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY, reinicie o servidor para habilitar o acesso.'; return; }
+    if (!health.configured) { connectionStatus.textContent = 'O login está indisponível porque o serviço de autenticação ainda precisa ser configurado.'; return; }
     loginButton.disabled = false;
     try { await api('/api/auth/session'); await loadOverview(); }
     catch (error) { showLogin(error.status === 401 ? 'Use sua conta autorizada para entrar.' : error.message); }

@@ -1,11 +1,13 @@
 // A instalação depende do navegador. Pedidos continuarão precisando de internet.
 const installButton = document.querySelector("#install-app");
 const installStatus = document.querySelector("#install-status");
+const installPlatforms = document.querySelector("#install-platforms");
 let installPrompt = null;
 
 function updateInstallState() {
   const installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   installButton.hidden = installed || !installPrompt;
+  installPlatforms.hidden = installed;
   if (installed) installStatus.textContent = "Você está usando o app. É necessário ter internet para enviar encomendas quando o serviço estiver disponível.";
 }
 window.addEventListener("beforeinstallprompt", event => {
@@ -31,6 +33,7 @@ installButton.addEventListener("click", async () => {
 window.addEventListener("appinstalled", () => {
   installPrompt = null;
   installButton.hidden = true;
+  installPlatforms.hidden = true;
   installStatus.textContent = "App instalado. Abra Suquinhos pela tela inicial do seu celular.";
 });
 window.matchMedia("(display-mode: standalone)").addEventListener("change", updateInstallState);

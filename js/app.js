@@ -41,7 +41,13 @@ const productIds = { 'Laranja':'laranja', 'Laranja com acerola':'laranja-acerola
 const unitPrice = flavor => liveProducts.find(product=>product.id===productIds[flavor])?.price_cents ?? priceInCents;
 const cartTotal = () => [...cart].reduce((sum,[flavor,quantity])=>sum+quantity*unitPrice(flavor),0);
 window.suquinhosCart = { items:()=>[...cart].map(([flavor,quantity])=>({product_id:productIds[flavor],quantity})), total:cartTotal, clear:()=>{cart.clear();saveCart();renderCart();} };
-window.addEventListener('catalogready',event=>{liveProducts=event.detail.products||[];for(const button of document.querySelectorAll('.add-button'))button.textContent='Adicionar · '+formatBRL(unitPrice(button.dataset.flavor));renderCart();});
+window.addEventListener("catalogready", event => {
+  liveProducts = event.detail.products || [];
+  for (const price of document.querySelectorAll("[data-price-for]")) {
+    price.textContent = formatBRL(unitPrice(price.dataset.priceFor));
+  }
+  renderCart();
+});
 function renderCart() {
   const count = [...cart.values()].reduce((sum, quantity) => sum + quantity, 0);
   countEl.textContent = count;
@@ -104,11 +110,15 @@ cartDialog.addEventListener("click", event => {
 });
 finalizeButton.addEventListener("click", () => {
   if (!cart.size) return;
+  const orderLines = [...cart].map(([flavor, quantity]) => `• ${flavor}: ${quantity} × ${formatBRL(unitPrice(flavor))}`);
+  const message = [
+    "Olá! Quero finalizar esta encomenda de Suquinhos Santos:",
+    ...orderLines,
+    `Total: ${formatBRL(cartTotal())}`,
+    "Por favor, confirmem a disponibilidade e a entrega."
+  ].join("\n");
+  const whatsappUrl = `https://wa.me/5598988671035?text=${encodeURIComponent(message)}`;
   cartDialog.close();
-  const checkout = document.querySelector("#encomendar");
-  checkout.dataset.open = "true";
-  checkout.hidden = false;
-  checkout.scrollIntoView({ behavior: "smooth", block: "start" });
-  document.querySelector("#checkout-title").focus({ preventScroll: true });
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 });
 renderCart();
