@@ -8,10 +8,14 @@
   <link rel="apple-touch-icon" href="assets/icons/suquinhos-180.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Suquinhos">
-  <title>Suquinhos Santos | Sucos naturais</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/checkout.css"><link rel="stylesheet" href="css/mobile.css"><script src="js/app.js" defer></script><script src="js/install.js" defer></script><script src="js/checkout-validation.js" defer></script><script src="js/checkout.js" defer></script>
+  <title>Suquinhos Santos | Sucos naturais</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/checkout.css"><link rel="stylesheet" href="css/mobile.css"><link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/phone.css" media="(max-width: 599px)"><script src="js/theme.js"></script><script src="js/app.js" defer></script><script src="js/install.js" defer></script><script src="js/checkout-validation.js" defer></script><script src="js/checkout.js" defer></script>
 </head>
 <body>
-  <header class="site-header"><a class="brand" href="index.html"><img src="assets/images/logo-cabecalho.png" width="192" height="139" alt=""><span>Suquinhos Santos</span></a><nav class="header-actions" aria-label="Acesso rápido"><a class="admin-link" href="pages/painel.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"></path></svg><span>Área Restrita</span></a><button class="cart-link" id="open-cart" type="button" aria-label="Abrir carrinho, 0 itens" aria-haspopup="dialog" aria-controls="cart-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L20.5 9H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span class="cart-label">Carrinho</span><span class="cart-count" id="cart-count" aria-live="polite">0</span></button></nav></header>
+  <header class="site-header"><a class="brand" href="index.html"><img src="assets/images/logo-cabecalho.png" width="192" height="139" alt=""><span>Suquinhos Santos<small class="mobile-mode" id="mobile-mode">Loja no celular</small></span></a><nav class="header-actions" aria-label="Acesso rápido"><a class="admin-link" href="pages/painel.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"></path></svg><span>Área Restrita</span></a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Tema escuro" aria-pressed="false" title="Ativar tema escuro" hidden>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.1A9 9 0 0 1 10.9 3a9 9 0 1 0 10.1 10.1Z"></path></svg>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg>
+      </button><button class="cart-link" id="open-cart" type="button" aria-label="Abrir carrinho, 0 itens" aria-haspopup="dialog" aria-controls="cart-dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L20.5 9H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span class="cart-label">Carrinho</span><span class="cart-count" id="cart-count" aria-live="polite">0</span></button></nav></header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-intro">
@@ -35,19 +39,19 @@
         <ol>
           <li>
             <span class="ranking-position" aria-label="1º lugar">1</span>
-            <img class="ranking-photo" src="assets/images/suco-laranja.png" width="44" height="44" alt="">
+            <img class="ranking-photo" src="assets/images/ranking-laranja.png" width="44" height="44" alt="">
             <span class="ranking-flavor">Laranja</span>
-            <span class="ranking-sales">40 vendidos</span>
+            <span class="ranking-sales">60 vendidos</span>
           </li>
           <li>
             <span class="ranking-position" aria-label="2º lugar">2</span>
-            <img class="ranking-photo" src="assets/images/suco-laranja-acerola.png" width="44" height="44" alt="">
+            <img class="ranking-photo" src="assets/images/ranking-laranja-acerola.png" width="44" height="44" alt="">
             <span class="ranking-flavor">Laranja com Acerola</span>
             <span class="ranking-sales">0 vendidos</span>
           </li>
           <li>
             <span class="ranking-position" aria-label="3º lugar">3</span>
-            <img class="ranking-photo" src="assets/images/suco-acerola.png" width="44" height="44" alt="">
+            <img class="ranking-photo" src="assets/images/ranking-acerola.png" width="44" height="44" alt="">
             <span class="ranking-flavor">Acerola</span>
             <span class="ranking-sales">0 vendidos</span>
           </li>
@@ -133,27 +137,30 @@
     </section>
     <section class="how-it-works" aria-labelledby="how-it-works-title">
       <div class="how-heading">
-        <p class="eyebrow">Como funciona</p>
-        <h2 id="how-it-works-title">Do pedido à entrega, <em>toda segunda.</em></h2>
+        <div>
+          <p class="eyebrow">Como funciona</p>
+          <h2 id="how-it-works-title">Do pedido à entrega, <em>toda segunda.</em></h2>
+        </div>
+        <a class="how-menu-link" href="#cardapio">Ver cardápio</a>
       </div>
       <ol role="list">
         <li>
           <span class="how-step" aria-hidden="true">1</span>
           <span class="how-day">Durante a semana</span>
           <strong>Faça sua encomenda</strong>
-          <p>Escolha seus sabores no cardápio e envie o pedido pelo site.</p>
+          <p>Escolha seus sabores e envie o pedido pelo site.</p>
         </li>
         <li>
           <span class="how-step" aria-hidden="true">2</span>
           <span class="how-day">Sábado</span>
           <strong>Selecionamos as frutas</strong>
-          <p>Compramos as frutas de acordo com os sabores e as quantidades encomendadas.</p>
+          <p>Compramos as frutas na quantidade certa para os pedidos da semana.</p>
         </li>
         <li>
           <span class="how-step" aria-hidden="true">3</span>
           <span class="how-day">Domingo</span>
           <strong>Organizamos a produção</strong>
-          <p>Separamos os ingredientes e organizamos os pedidos para o dia seguinte.</p>
+          <p>Separamos os ingredientes e preparamos os pedidos para a produção do dia seguinte.</p>
         </li>
         <li>
           <span class="how-step" aria-hidden="true">4</span>
@@ -188,32 +195,57 @@
       <div class="install-intro">
         <img class="install-logo" src="assets/images/logo-cabecalho.png" width="192" height="139" alt="" loading="lazy">
         <div>
-          <h2 id="install-title">Suquinhos na tela inicial</h2>
+          <h2 id="install-title">Leve os Suquinhos com você</h2>
           <p>Adicione o app ao celular para abrir o cardápio com um toque.</p>
         </div>
         <button class="button" id="install-app" type="button" hidden>Instalar app</button>
       </div>
       <p id="install-status" class="install-status" role="status"></p>
       <div class="install-platforms" id="install-platforms">
-        <div>
-          <h3>Android</h3>
-          <p>No Chrome, abra o menu e escolha <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.</p>
+        <div class="install-platform install-android">
+          <div class="install-platform-heading"><h3>Android</h3><span>Chrome</span></div>
+          <ol>
+            <li>Abra o menu do navegador <strong aria-hidden="true">⋮</strong>.</li>
+            <li>Toque em <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.</li>
+          </ol>
         </div>
-        <div>
-          <h3>iPhone</h3>
-          <p>No Safari, toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.</p>
+        <div class="install-platform install-iphone">
+          <div class="install-platform-heading"><h3>iPhone</h3><span>Safari</span></div>
+          <ol>
+            <li>Toque em <strong>Compartilhar</strong>.</li>
+            <li>Escolha <strong>Adicionar à Tela de Início</strong>.</li>
+          </ol>
         </div>
       </div>
     </section>
-    <section class="order-info" aria-labelledby="order-info-title">
+    <section class="order-info" id="informacoes-pedido" aria-labelledby="order-info-title">
       <h2 id="order-info-title">Informações do pedido</h2>
       <dl class="order-info-list">
-        <div><dt>Encomendas</dt><dd>Até sexta-feira às 18h</dd></div>
-        <div><dt>Pagamento</dt><dd>Pix na encomenda</dd></div>
-        <div><dt>Entrega</dt><dd>Segunda-feira, combinada com a família e sem taxa</dd></div>
+        <div class="order-fact order-fact-deadline">
+          <dt>Prazo para encomendar</dt>
+          <dd><strong>Sexta-feira, 18h</strong></dd>
+        </div>
+        <div class="order-fact order-fact-payment">
+          <dt>Pagamento</dt>
+          <dd><strong>Pix</strong><span>No momento da encomenda</span></dd>
+        </div>
+        <div class="order-fact order-fact-delivery">
+          <dt>Entrega sem taxa</dt>
+          <dd><strong>Segunda-feira</strong><span>Combinada com a família</span></dd>
+        </div>
       </dl>
     </section>
     <p class="sr-only" id="cart-live-status" aria-live="polite"></p>
-  </main><footer><span>Suquinhos Santos</span><span>Feito com carinho, para refrescar sua semana.</span></footer>
+  </main>
+  <footer class="store-footer">
+    <div class="footer-brand">
+      <img src="assets/images/logo-cabecalho.png" width="192" height="139" alt="" loading="lazy">
+      <div><strong>Suquinhos Santos</strong><span>São Luís, MA</span></div>
+    </div>
+    <nav aria-label="Links do rodapé">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#informacoes-pedido">Informações do pedido</a>
+    </nav>
+  </footer>
   <script src="js/carousel.js" defer></script>
 </body></html>

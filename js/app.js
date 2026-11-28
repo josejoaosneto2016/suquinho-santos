@@ -63,7 +63,7 @@ function renderCart() {
     const item = document.createElement("li");
     const image = document.createElement("img");
     image.className = "cart-item-image";
-    image.src = `assets/images/suco-${productIds[flavor]}.png`;
+    image.src = `assets/images/ranking-${productIds[flavor]}.png`;
     image.alt = "";
     const details = document.createElement("div");
     details.className = "cart-item-details";

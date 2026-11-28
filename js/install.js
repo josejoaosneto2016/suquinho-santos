@@ -2,12 +2,14 @@
 const installButton = document.querySelector("#install-app");
 const installStatus = document.querySelector("#install-status");
 const installPlatforms = document.querySelector("#install-platforms");
+const mobileMode = document.querySelector("#mobile-mode");
 let installPrompt = null;
 
 function updateInstallState() {
   const installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   installButton.hidden = installed || !installPrompt;
   installPlatforms.hidden = installed;
+  mobileMode.textContent = installed ? "App instalado" : "Loja no celular";
   if (installed) installStatus.textContent = "Você está usando o app. É necessário ter internet para enviar encomendas quando o serviço estiver disponível.";
 }
 window.addEventListener("beforeinstallprompt", event => {
