@@ -61,8 +61,17 @@ function renderCart() {
   if (!count) { const empty = document.createElement("li"); empty.className = "empty-cart"; empty.textContent = "Ainda não há itens no carrinho."; listEl.append(empty); }
   else for (const [flavor, quantity] of cart) {
     const item = document.createElement("li");
-    const label = document.createElement("span");
-    label.textContent = `${flavor} · ${quantity} × ${formatBRL(unitPrice(flavor))}`;
+    const image = document.createElement("img");
+    image.className = "cart-item-image";
+    image.src = `assets/images/suco-${productIds[flavor]}.png`;
+    image.alt = "";
+    const details = document.createElement("div");
+    details.className = "cart-item-details";
+    const label = document.createElement("strong");
+    label.textContent = flavor;
+    const price = document.createElement("span");
+    price.textContent = `${formatBRL(unitPrice(flavor))} por garrafa`;
+    details.append(label, price);
     const controls = document.createElement("div");
     controls.className = "quantity-controls";
     for (const [text, change, action] of [["−", -1, "Diminuir"], ["+", 1, "Aumentar"]]) {
@@ -79,11 +88,15 @@ function renderCart() {
         saveCart();
         renderCart();
         const replacement = [...listEl.querySelectorAll("button")].find(control => control.getAttribute("aria-label") === button.getAttribute("aria-label"));
-        (replacement && !replacement.disabled ? replacement : document.querySelector("#clear-cart")).focus();
+        (replacement && !replacement.disabled ? replacement : countEl.textContent === "0" ? emptyCartLink : clearCartButton).focus();
       });
       controls.append(button);
     }
-    item.append(label, controls);
+    const quantityLabel = document.createElement("span");
+    quantityLabel.className = "cart-item-quantity";
+    quantityLabel.textContent = quantity;
+    controls.insertBefore(quantityLabel, controls.lastElementChild);
+    item.append(image, details, controls);
     listEl.append(item);
   }
   totalEl.textContent = formatBRL(cartTotal());
@@ -101,7 +114,12 @@ document.querySelectorAll(".add-button").forEach(button => button.addEventListen
   const quantity = cart.get(flavor);
   cartLiveStatus.textContent = `${flavor} adicionado. ${quantity} ${quantity === 1 ? "unidade" : "unidades"} no carrinho.`;
 }));
-document.querySelector("#clear-cart").addEventListener("click", () => { cart.clear(); saveCart(); renderCart(); });
+clearCartButton.addEventListener("click", () => {
+  cart.clear();
+  saveCart();
+  renderCart();
+  emptyCartLink.focus();
+});
 openCartButton.addEventListener("click", () => cartDialog.showModal());
 document.querySelector("#close-cart").addEventListener("click", () => cartDialog.close());
 emptyCartLink.addEventListener("click", () => cartDialog.close());
