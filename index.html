@@ -22,8 +22,12 @@
         <div class="hero-copy">
           <p class="eyebrow">Suquinhos Santos · São Luís</p>
           <h1 id="hero-title">Suco natural para <span>todo dia.</span></h1>
-          <p>Preparados por encomenda, nos sabores laranja, acerola e laranja com acerola.</p>
-          <a class="button hero-cta" href="#cardapio">Ver cardápio</a>
+          <p>Sucos naturais de laranja, acerola e laranja com acerola, em porções de 100 a 500 ml.</p>
+          <dl class="hero-order">
+            <div><dt>Encomendas</dt><dd>Até sexta, antes das 18h</dd></div>
+            <div><dt>Entrega</dt><dd>Na segunda-feira</dd></div>
+          </dl>
+          <a class="button hero-cta" href="#cardapio">Escolher meu suco <span aria-hidden="true">→</span></a>
         </div>
         <div class="hero-photo">
           <img src="assets/images/garrafa-suco-laranja-transparente.png" width="410" height="654" alt="Garrafa de suco de laranja Suquinhos Santos">
@@ -46,7 +50,7 @@
           <li>
             <span class="ranking-position" aria-label="2º lugar">2</span>
             <img class="ranking-photo" src="assets/images/ranking-laranja-acerola.png" width="44" height="44" alt="">
-            <span class="ranking-flavor">Laranja com Acerola</span>
+            <span class="ranking-flavor">Laranja com acerola</span>
             <span class="ranking-sales">0 vendidos</span>
           </li>
           <li>
@@ -67,7 +71,7 @@
             <h3 id="promo-orange-title">Laranja</h3>
             <p>Leve e cítrico, com a doçura natural da laranja.</p>
             <p class="promo-price"><strong data-price-for="Laranja">R$ 12,00</strong><span>Garrafa de 500 ml</span></p>
-            <a href="#sabor-laranja" aria-label="Ver sabor Laranja no cardápio">Ver no cardápio</a>
+            <a href="#sabor-laranja" aria-label="Ver sabor Laranja no cardápio">Ver no cardápio <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="promo-slide promo-mix" aria-labelledby="promo-mix-title">
@@ -76,7 +80,7 @@
             <h3 id="promo-mix-title">Laranja com acerola</h3>
             <p>A doçura da laranja encontra o toque azedinho da acerola.</p>
             <p class="promo-price"><strong data-price-for="Laranja com acerola">R$ 12,00</strong><span>Garrafa de 500 ml</span></p>
-            <a href="#sabor-laranja-acerola" aria-label="Ver sabor Laranja com acerola no cardápio">Ver no cardápio</a>
+            <a href="#sabor-laranja-acerola" aria-label="Ver sabor Laranja com acerola no cardápio">Ver no cardápio <span aria-hidden="true">→</span></a>
           </div>
         </article>
         <article class="promo-slide promo-acerola" aria-labelledby="promo-acerola-title">
@@ -85,7 +89,7 @@
             <h3 id="promo-acerola-title">Acerola</h3>
             <p>Um suco de sabor marcante e acidez refrescante.</p>
             <p class="promo-price"><strong data-price-for="Acerola">R$ 12,00</strong><span>Garrafa de 500 ml</span></p>
-            <a href="#sabor-acerola" aria-label="Ver sabor Acerola no cardápio">Ver no cardápio</a>
+            <a href="#sabor-acerola" aria-label="Ver sabor Acerola no cardápio">Ver no cardápio <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
@@ -104,7 +108,7 @@
         <span class="sr-only" id="carousel-status" aria-live="polite">Destaque 1 de 3</span>
       </div>
     </section>
-    <section class="menu-section" id="cardapio"><div class="section-heading"><h2>Escolha seu suco</h2><p class="price-note">Garrafas de 500 ml</p></div>
+    <section class="menu-section" id="cardapio"><div class="section-heading"><h2>Escolha seu suco</h2><p class="price-note">Porções de 100 a 500 ml</p></div>
       <div class="flavors">
         <article class="flavor-card flavor-orange" id="sabor-laranja">
           <div class="fruit fruit-orange"><img src="assets/images/suco-laranja.png" alt="Copo de suco de laranja com fatias da fruta" loading="lazy" decoding="async"></div>
@@ -112,6 +116,7 @@
           <p>Leve e cítrico, com a doçura natural da laranja.</p>
           <div class="flavor-purchase">
             <p class="flavor-price"><strong data-price-for="Laranja">R$ 12,00</strong></p>
+            <label class="flavor-volume">Volume <select aria-label="Volume de Laranja"><option value="500">500 ml</option><option value="400">400 ml</option><option value="300">300 ml</option></select></label>
             <button class="button add-button" type="button" data-flavor="Laranja" aria-label="Adicionar Laranja ao carrinho">Adicionar</button>
           </div>
         </article>
@@ -121,6 +126,7 @@
           <p>Doce na medida, com o toque azedinho da acerola.</p>
           <div class="flavor-purchase">
             <p class="flavor-price"><strong data-price-for="Laranja com acerola">R$ 12,00</strong></p>
+            <label class="flavor-volume">Volume <select aria-label="Volume de Laranja com acerola"><option value="500">500 ml</option><option value="400">400 ml</option><option value="300">300 ml</option></select></label>
             <button class="button add-button" type="button" data-flavor="Laranja com acerola" aria-label="Adicionar Laranja com acerola ao carrinho">Adicionar</button>
           </div>
         </article>
@@ -130,6 +136,7 @@
           <p>Sabor marcante e uma acidez refrescante.</p>
           <div class="flavor-purchase">
             <p class="flavor-price"><strong data-price-for="Acerola">R$ 12,00</strong></p>
+            <label class="flavor-volume">Volume <select aria-label="Volume de Acerola"><option value="500">500 ml</option><option value="400">400 ml</option><option value="300">300 ml</option></select></label>
             <button class="button add-button" type="button" data-flavor="Acerola" aria-label="Adicionar Acerola ao carrinho">Adicionar</button>
           </div>
         </article>
@@ -177,7 +184,7 @@
       </div>
       <section class="order-box" id="pedido">
         <ul id="cart-items"><li class="empty-cart">Ainda não há itens no carrinho.</li></ul>
-        <p class="total">Total do pedido <strong id="cart-total">R$ 0,00</strong></p>
+        <div class="total"><div><span>Total do pedido</span><small id="cart-total-count"></small></div><strong id="cart-total">R$ 0,00</strong></div>
         <div class="order-action">
           <p id="cart-status" role="status"></p>
           <noscript><p>Ative o JavaScript para usar o carrinho.</p></noscript>

@@ -158,6 +158,11 @@ document.querySelector('#logout-button').addEventListener('click', async () => {
 document.querySelector('#refresh-button').addEventListener('click', loadOverview);
 window.addEventListener('pageshow', event => { if (event.persisted) { showLogin('Conferindo sua sessão…'); start(); } });
 async function start() {
+  loginButton.disabled = true;
+  if (window.location.protocol === 'file:') {
+    connectionStatus.textContent = 'Você abriu o painel como arquivo. Abra pelo endereço do site publicado ou pelo servidor local para entrar.';
+    return;
+  }
   try {
     const health = await api('/api/health');
     if (!health.configured) { connectionStatus.textContent = 'O login está indisponível porque o serviço de autenticação ainda precisa ser configurado.'; return; }

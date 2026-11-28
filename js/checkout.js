@@ -64,7 +64,7 @@ function updateCheckout(){
  paymentBox.hidden=!pending;
  document.querySelector('#checkout-done').hidden=!completed;
  checkoutButton.disabled=busy||!catalog?.can_order||!window.suquinhosCart?.items().length;
- document.querySelector('#finalize-order').disabled=busy||Boolean(pending)||!window.suquinhosCart?.items().length;
+ document.querySelector('#finalize-order').disabled=busy||Boolean(pending)||!window.suquinhosCart?.hasItems();
  for(const button of document.querySelectorAll('.add-button,#cart-items button,#clear-cart'))button.disabled=Boolean(pending||busy);
  if(pending){
   const order=pending.order;
@@ -88,6 +88,10 @@ async function loadCatalog(){
 }
 checkoutForm.addEventListener('submit',async event=>{
  event.preventDefault();if(busy)return;
+ if(!window.suquinhosCart.items().length){
+  checkoutStatus.textContent=window.suquinhosCart.hasItems()?'Finalize pelo WhatsApp para pedir volumes menores que 500 ml.':'Adicione um suco ao carrinho.';
+  return;
+ }
  submitted=true;
  const errors=showFieldErrors(),invalidFields=Object.keys(errors);
  if(invalidFields.length){

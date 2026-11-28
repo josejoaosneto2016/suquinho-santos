@@ -112,8 +112,8 @@
   background: radial-gradient(circle, #695031 0 38%, transparent 39%);
 }
 
-[data-theme="dark"] :is(.monthly-ranking, .flavor-card, .checkout-card, .cart-close, .cart-dialog-header, .carousel-controls, .admin-link, .theme-toggle),
-[data-theme="dark"] .cart-dialog .order-box li:not(.empty-cart) {
+[data-theme="dark"] :is(.monthly-ranking, .checkout-card, .cart-close, .cart-dialog-header, .carousel-controls, .admin-link, .theme-toggle),
+[data-theme="dark"] .cart-dialog #cart-items li:not(.empty-cart) {
   border-color: var(--line);
   background: var(--surface);
 }
@@ -130,7 +130,7 @@
   border-color: var(--line);
 }
 
-[data-theme="dark"] :is(.monthly-ranking li:first-child, .order-info, .cart-dialog .total, .cart-item-image) {
+[data-theme="dark"] :is(.monthly-ranking li:first-child, .order-info, .cart-item-image) {
   background: var(--orange-light);
 }
 
