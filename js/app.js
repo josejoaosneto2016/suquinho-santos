@@ -167,12 +167,26 @@ const orderTimeFormat = new Intl.DateTimeFormat("en-GB", {
   hourCycle: "h23"
 });
 
-finalizeButton.addEventListener("click", () => {
-  if (!cart.size) return;
+function ordersAreClosed() {
   const parts = orderTimeFormat.formatToParts(new Date());
   const weekday = parts.find(part => part.type === "weekday").value;
   const hour = Number(parts.find(part => part.type === "hour").value);
-  if (weekday === "Sat" || weekday === "Sun" || (weekday === "Fri" && hour >= 18)) {
+  return weekday === "Sat" || weekday === "Sun" || (weekday === "Fri" && hour >= 18);
+}
+
+function refreshOrderDeadline() {
+  if (!storageStatus.classList.contains("cart-deadline") || ordersAreClosed()) return;
+  storageStatus.classList.remove("cart-deadline");
+  storageStatus.textContent = "";
+}
+
+document.addEventListener("visibilitychange", refreshOrderDeadline);
+setInterval(refreshOrderDeadline, 1000);
+
+finalizeButton.addEventListener("click", () => {
+  if (!cart.size) return;
+  refreshOrderDeadline();
+  if (ordersAreClosed()) {
     storageStatus.classList.add('cart-deadline');
     storageStatus.textContent = "Você só pode pedir até Sexta antes de 18:00";
     return;
