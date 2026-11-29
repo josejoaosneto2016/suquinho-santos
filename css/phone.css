@@ -80,12 +80,6 @@
   line-height: 1.45;
 }
 
-.hero-cta {
-  min-height: 46px;
-  padding: 10px 12px;
-  font-size: .88rem;
-}
-
 .hero-photo {
   align-self: center;
   background-size: 100% 100%;
