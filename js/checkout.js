@@ -13,13 +13,17 @@ try{deliveryAddress||=sessionStorage.getItem('suquinhos-delivery-address-v1');}c
 const canDeliver=window.suquinhosDeliveryArea.accepts(deliveryAddress);
 const validation=window.suquinhosValidation;
 const customerFields=['customer_name','customer_phone','delivery_notes'];
-const fieldLabels={customer_name:'nome',customer_phone:'telefone',delivery_notes:'observação de entrega'};
+const fieldLabels={customer_name:'nome',customer_phone:'telefone',delivery_notes:'endereço de entrega'};
 const touched=new Set();
 let submitted=false;
 checkoutForm.noValidate=true;
 function customerValues(){return {name:checkoutForm.elements.customer_name.value,phone:checkoutForm.elements.customer_phone.value,notes:checkoutForm.elements.delivery_notes.value};}
 function showFieldErrors(){
- const errors=validation.validateCustomer(customerValues());
+ const values=customerValues();
+ const errors=validation.validateCustomer(values);
+ const address=values.notes.trim().split(/\r?\n/)[0];
+ const addressError=window.suquinhosDeliveryArea.error(address);
+ if(addressError&&!errors.delivery_notes)errors.delivery_notes=addressError;
  for(const name of customerFields){
   const field=checkoutForm.elements[name],message=(submitted||touched.has(name))?errors[name]||'':'';
   field.setAttribute('aria-invalid',String(Boolean(message)));
@@ -65,11 +69,11 @@ async function callApi(path,body,headers={}){
  return data;
 }
 function updateCheckout(){
- checkoutForm.hidden=Boolean(pending||completed)||!cart?.items.length||!canDeliver;
+ checkoutForm.hidden=Boolean(pending||completed)||!cart?.items.length;
  paymentBox.hidden=!pending;
  document.querySelector('#checkout-done').hidden=!completed;
  document.querySelector('#encomendar').hidden=Boolean(completed);
- checkoutButton.disabled=busy||!catalog?.can_order||!cart?.items.length||!canDeliver;
+ checkoutButton.disabled=busy||!catalog?.can_order||!cart?.items.length;
  if(pending){
   const order=pending.order;
   document.querySelector('#payment-reference').textContent=order.reference;
@@ -82,11 +86,6 @@ function updateCheckout(){
  if(completed)document.querySelector('#completed-reference').textContent=completed.reference;
 }
 async function loadCatalog(){
- if(!canDeliver&&!pending&&!completed){
-  document.querySelector('#checkout-cycle').textContent='';
-  checkoutStatus.textContent='Volte ao cardápio para informar um endereço no Parque Shalom ou no Calhau.';
-  return;
- }
  if(!cart?.items.length&&!pending&&!completed){
   document.querySelector('#checkout-cycle').textContent='';
   checkoutStatus.textContent='Adicione sucos ao carrinho e volte para finalizar a compra.';
@@ -114,7 +113,7 @@ async function loadCatalog(){
 }
 checkoutForm.addEventListener('submit',async event=>{
  event.preventDefault();if(busy)return;
- if(!cart?.items.length||!catalog?.can_order||!canDeliver)return;
+ if(!cart?.items.length||!catalog?.can_order)return;
  submitted=true;
  const errors=showFieldErrors(),invalidFields=Object.keys(errors);
  if(invalidFields.length){
