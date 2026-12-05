@@ -20,7 +20,7 @@ function showFieldErrors(){
   const field=checkoutForm.elements[name],message=(submitted||touched.has(name))?errors[name]||'':'';
   field.setAttribute('aria-invalid',String(Boolean(message)));
   document.querySelector('#'+field.id+'-error').textContent=message;
- }
+ } 
  return errors;
 }
 function updatePhoneHint(){document.querySelector('#customer-phone-hint').textContent=validation.phoneHint(checkoutForm.elements.customer_phone.value);}
@@ -176,5 +176,11 @@ try{
   checkoutForm.elements.delivery_notes.value=attempt.body.delivery_notes;
  }
 }catch{checkoutStatus.textContent='Não foi possível recuperar o andamento desta aba.';}
+if(!attempt?.body){
+ let address;
+ try{address=localStorage.getItem('suquinhos-delivery-address-v1');}catch{}
+ try{address||=sessionStorage.getItem('suquinhos-delivery-address-v1');}catch{}
+ if(address)checkoutForm.elements.delivery_notes.value=address;
+}
 checkoutForm.elements.customer_phone.value=validation.formatPhone(checkoutForm.elements.customer_phone.value);
 updatePhoneHint();updateCheckout();loadCatalog();
