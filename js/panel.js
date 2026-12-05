@@ -51,7 +51,13 @@ function render(data) {
   const cycleActions=document.querySelector('#cycle-actions');cycleActions.replaceChildren();
   if(data.cycle){
     const closes=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}).format(new Date(data.cycle.closes_at));
-    cycleActions.append(text('p','Fechamento: '+closes+' (horário de Brasília).'));
+    const deadline = text('p', '', 'cycle-deadline');
+    deadline.append(
+      text('strong', 'Fechamento das encomendas'),
+      text('span', closes),
+      text('small', 'Horário de Brasília'),
+    );
+    cycleActions.append(deadline);
     if(data.cycle.status!=='open'&&new Date(data.cycle.closes_at)>new Date()){
       const button=text('button','Abrir encomendas','button');button.type='button';
       button.addEventListener('click',()=>mutate('/api/admin/cycles',{id:selectedCycle,status:'open'},button));cycleActions.append(button);
@@ -63,9 +69,21 @@ function render(data) {
   }
   const metrics = document.querySelector('#metrics'); metrics.replaceChildren();
   if (data.summary) {
-    for (const [title, value] of [['Pedidos', data.summary.order_count], ['Valor encomendado', money(data.summary.ordered_cents)], ['Recebimentos registrados', money(data.summary.receipt_cents)], ['Despesas registradas', money(data.summary.expense_cents)], ['Movimento líquido da rodada', money(data.summary.movement_cents)], ['Comprovantes a conferir', data.summary.awaiting_review]]) {
-      const card = text('div', '', 'metric'); card.append(text('span', title), text('strong', value)); metrics.append(card);
+    const summary = [
+      ['Pedidos', data.summary.order_count, 'Total de pedidos contabilizados na rodada.'],
+      ['Valor encomendado', money(data.summary.ordered_cents), 'Valor dos pedidos contabilizados.'],
+      ['Recebimentos', money(data.summary.receipt_cents), 'Entradas registradas no caixa da rodada.'],
+      ['Despesas', money(data.summary.expense_cents), 'Saídas registradas no caixa da rodada.'],
+      ['Movimento líquido', money(data.summary.movement_cents), 'Recebimentos menos despesas.'],
+      ['Comprovantes a conferir', data.summary.awaiting_review, 'Pagamentos que aguardam conferência.'],
+    ];
+    for (const [title, value, detail] of summary) {
+      const card = text('div', '', 'metric');
+      card.append(text('span', title), text('strong', value), text('small', detail));
+      metrics.append(card);
     }
+  } else {
+    metrics.append(text('p', 'Selecione uma rodada para ver o resumo.', 'muted'));
   }
   const monthlySalesContainer = document.querySelector('#monthly-sales');
   monthlySalesContainer.replaceChildren();

@@ -80,6 +80,16 @@
   line-height: 1.45;
 }
 
+.hero-actions {
+  display: grid;
+  justify-items: start;
+}
+
+.hero-actions .button {
+  min-height: 44px;
+  padding-inline: 12px;
+}
+
 .hero-photo {
   align-self: center;
   background-size: 100% 100%;
@@ -144,11 +154,6 @@
   padding: 10px;
 }
 
-.flavor-purchase {
-  gap: 5px;
-  padding: 4px;
-}
-
 .flavor-purchase .add-button {
   min-height: 44px;
   padding: 6px 8px;
@@ -163,8 +168,7 @@
 }
 
 .flavor-card .flavor-price {
-  padding-inline: 2px;
-  font-size: clamp(1.05rem, 4vw, 1.3rem);
+  font-size: clamp(1.15rem, 4vw, 1.45rem);
 }
 
 .how-it-works li {

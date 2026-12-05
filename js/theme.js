@@ -13,6 +13,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     const button = document.querySelector("#theme-toggle");
     const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (!button) return;
 
     function updateToggle() {
       button.setAttribute("aria-pressed", String(dark));

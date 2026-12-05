@@ -1,0 +1,184 @@
+.hero {
+  --hero-accent: #a34209;
+  --hero-halo: #ffd683;
+  --hero-ring: #bd69183f;
+  --ranking-row: #f5f8f1;
+  --ranking-panel: #fffdf8;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  padding-block: clamp(2.5rem, 6vw, 5.5rem);
+  background: radial-gradient(ellipse at 56% 30%, #ffe6ae 0%, transparent 44%),
+    linear-gradient(115deg, #e4efdc, #fbf7e8 66%, #fffaf1);
+}
+
+.hero h1 {
+  margin-block: .65rem 1rem;
+  font-size: clamp(2.2rem, 5.6vw, 4.5rem);
+  text-wrap: initial;
+}
+
+.hero h1 span { color: var(--hero-accent); }
+
+.hero-copy > p:not(.eyebrow) {
+  max-width: 34ch;
+  margin-bottom: 1.4rem;
+  font-size: 1rem;
+}
+
+.hero-actions .button {
+  min-height: 52px;
+  padding: .75rem 1rem;
+  border-radius: 14px;
+  font-size: .95rem;
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out, filter 180ms ease-out;
+}
+
+.hero-actions svg,
+.ranking-heading > svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-actions .hero-cta {
+  --button-shadow: #a75a263b;
+  border-color: #d88b31;
+  --button-fill: linear-gradient(145deg, #ffe0a0, #ffb758);
+  color: #432407;
+}
+
+.hero-actions .hero-whatsapp {
+  --button-shadow: #074c3b42;
+  border-color: #0d634c;
+  --button-fill: linear-gradient(145deg, #14795e, #0b503e);
+  color: #fff;
+}
+
+.hero-actions .button:is(.hero-cta, .hero-whatsapp) {
+  background: var(--button-fill);
+  box-shadow: 0 5px 12px var(--button-shadow);
+}
+
+.hero-actions .button:is(.hero-cta, .hero-whatsapp):hover {
+  background: var(--button-fill);
+  transform: none;
+}
+
+.hero-actions .button svg {
+  transition: transform 180ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-actions .button:is(.hero-cta, .hero-whatsapp):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 18px var(--button-shadow);
+    filter: brightness(1.08);
+  }
+
+  .hero-actions .hero-cta:hover svg { transform: translateY(-2px); }
+  .hero-actions .hero-whatsapp:hover svg { transform: rotate(-9deg); }
+}
+
+.hero-actions .button:is(.hero-cta, .hero-whatsapp):active {
+  transform: translateY(1px) scale(.98);
+  box-shadow: 0 2px 5px var(--button-shadow);
+  filter: brightness(.93);
+}
+
+.hero .hero-photo {
+  position: relative;
+  isolation: isolate;
+  background: none;
+}
+
+.hero-photo::before,
+.hero-photo::after {
+  position: absolute;
+  z-index: -1;
+  width: min(100%, 16rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  content: "";
+}
+
+.hero-photo::before {
+  background: radial-gradient(circle at 32% 26%, #fff5cb, var(--hero-halo) 62%, #edae59);
+}
+
+.hero-photo::after {
+  width: min(112%, 17.5rem);
+  border: 1px solid var(--hero-ring);
+}
+
+.hero-photo img {
+  height: clamp(10rem, 28vw, 22rem);
+  filter: drop-shadow(9px 16px 12px #592d2a48);
+  transform: rotate(-7deg);
+}
+
+.hero .monthly-ranking {
+  align-self: center;
+  padding: clamp(.85rem, 2vw, 1.5rem);
+  border-top: 3px solid var(--green);
+  background: var(--ranking-panel);
+}
+
+.ranking-heading { margin-bottom: .95rem; }
+
+.ranking-heading > svg {
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  border-radius: 12px;
+  color: var(--hero-accent);
+  background: var(--orange-light);
+}
+
+.hero .monthly-ranking li {
+  gap: clamp(.35rem, .8vw, .7rem);
+  padding: .55rem clamp(.4rem, 1vw, .7rem);
+  border: 1px solid var(--line);
+  background: var(--ranking-row);
+}
+
+.hero .ranking-sales {
+  padding-inline: .4rem;
+  background: var(--ranking-panel);
+}
+
+[data-theme="dark"] .hero {
+  --hero-accent: #ffcb8b;
+  --hero-halo: #efb765;
+  --hero-ring: #d093556b;
+  --ranking-row: #22332a;
+  --ranking-panel: var(--surface);
+}
+
+@media (max-width: 839px) {
+  .hero-copy { margin-inline: 0; }
+  .hero .monthly-ranking { justify-self: stretch; }
+}
+
+@media (max-width: 599px) {
+  .hero-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(70px, 28%);
+    column-gap: .75rem;
+  }
+
+  .hero h1 { font-size: clamp(1.75rem, 7vw, 2.6rem); }
+  .hero-actions { justify-items: stretch; }
+  .hero-actions .button { min-height: 48px; padding-inline: .65rem; }
+  .hero-photo img { height: clamp(7.5rem, 37vw, 13rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-actions .button,
+  .hero-actions .button svg { transition: none; }
+
+  .hero-actions .button:is(.hero-cta, .hero-whatsapp):is(:hover, :active),
+  .hero-actions .button:is(.hero-cta, .hero-whatsapp):hover svg { transform: none; }
+}

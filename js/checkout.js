@@ -4,6 +4,9 @@ const checkoutButton=document.querySelector('#checkout-submit');
 const paymentBox=document.querySelector('#payment-box');
 const receiptForm=document.querySelector('#receipt-form');
 const sessionKey='suquinhos-checkout-v1';
+const cartSessionKey='suquinhos-checkout-cart-v1';
+const cartStorageKey='suquinhos-santos-cart-v1';
+let cart=null;
 const validation=window.suquinhosValidation;
 const customerFields=['customer_name','customer_phone','delivery_notes'];
 const fieldLabels={customer_name:'nome',customer_phone:'telefone',delivery_notes:'observação de entrega'};
@@ -58,14 +61,10 @@ async function callApi(path,body,headers={}){
  return data;
 }
 function updateCheckout(){
- const checkoutSection=document.querySelector('#encomendar');
- checkoutSection.hidden=!(pending||completed||checkoutSection.dataset.open==='true');
- checkoutForm.hidden=Boolean(pending||completed);
+ checkoutForm.hidden=Boolean(pending||completed)||!cart?.items.length;
  paymentBox.hidden=!pending;
  document.querySelector('#checkout-done').hidden=!completed;
- checkoutButton.disabled=busy||!catalog?.can_order||!window.suquinhosCart?.items().length;
- document.querySelector('#finalize-order').disabled=busy||Boolean(pending)||!window.suquinhosCart?.hasItems();
- for(const button of document.querySelectorAll('.add-button,#cart-items button,#clear-cart'))button.disabled=Boolean(pending||busy);
+ checkoutButton.disabled=busy||!catalog?.can_order||!cart?.items.length;
  if(pending){
   const order=pending.order;
   document.querySelector('#payment-reference').textContent=order.reference;
@@ -78,20 +77,34 @@ function updateCheckout(){
  if(completed)document.querySelector('#completed-reference').textContent=completed.reference;
 }
 async function loadCatalog(){
+ if(!cart?.items.length&&!pending&&!completed){
+  document.querySelector('#checkout-cycle').textContent='';
+  checkoutStatus.textContent='Adicione sucos ao carrinho e volte para finalizar a compra.';
+  return;
+ }
  try{
   catalog=await callApi('/api/catalog');
-  window.dispatchEvent(new CustomEvent('catalogready',{detail:catalog}));
   document.querySelector('#checkout-cycle').textContent=catalog.cycle?'Entrega na segunda, '+dateBR(catalog.cycle.delivery_date)+'. Encomendas até sexta às 18h.':catalog.message;
-  if(!pending&&!completed)checkoutStatus.textContent=catalog.can_order?'Garrafas de 500 ml. Entrega combinada com a família, sem taxa.':catalog.message;
- }catch{checkoutStatus.textContent='Não foi possível carregar as encomendas. Atualize a página para tentar de novo.';}
+  if(cart&&!pending&&!completed&&catalog.can_order){
+   const prices=new Map(catalog.products.map(product=>[product.id,product.price_cents]));
+   if(cart.items.every(item=>prices.has(item.product_id))){
+    cart.total=cart.items.reduce((total,item)=>total+prices.get(item.product_id)*item.quantity,0);
+    checkoutStatus.textContent='Total do pedido: '+brl(cart.total)+'. Entrega sem taxa.';
+   }else{
+    catalog.can_order=false;
+    checkoutStatus.textContent='Um dos sabores ficou indisponível. Volte ao carrinho para ajustar o pedido.';
+   }
+  }
+ }catch{
+  catalog=null;
+  document.querySelector('#checkout-cycle').textContent='';
+  if(!pending&&!completed)checkoutStatus.textContent='Não foi possível carregar as encomendas. Atualize a página para tentar de novo.';
+ }
  updateCheckout();
 }
 checkoutForm.addEventListener('submit',async event=>{
  event.preventDefault();if(busy)return;
- if(!window.suquinhosCart.items().length){
-  checkoutStatus.textContent=window.suquinhosCart.hasItems()?'Finalize pelo WhatsApp para pedir volumes menores que 500 ml.':'Adicione um suco ao carrinho.';
-  return;
- }
+ if(!cart?.items.length||!catalog?.can_order)return;
  submitted=true;
  const errors=showFieldErrors(),invalidFields=Object.keys(errors);
  if(invalidFields.length){
@@ -101,7 +114,7 @@ checkoutForm.addEventListener('submit',async event=>{
  }
  busy=true;updateCheckout();checkoutStatus.textContent='Preparando seu pedido…';
  try{
-  const body={cycle_id:catalog.cycle.id,customer:{name:checkoutForm.elements.customer_name.value.trim(),phone:validation.phoneDigits(checkoutForm.elements.customer_phone.value)},delivery_notes:checkoutForm.elements.delivery_notes.value,items:window.suquinhosCart.items(),expected_total_cents:window.suquinhosCart.total()};
+  const body={cycle_id:catalog.cycle.id,customer:{name:checkoutForm.elements.customer_name.value.trim(),phone:validation.phoneDigits(checkoutForm.elements.customer_phone.value)},delivery_notes:checkoutForm.elements.delivery_notes.value,items:cart.items,expected_total_cents:cart.total};
   if(!attempt||JSON.stringify(attempt.body)!==JSON.stringify(body))attempt={key:crypto.randomUUID(),body};
   persistAttempt();
   pending=await callApi('/api/orders',attempt.body,{'Idempotency-Key':attempt.key});
@@ -135,7 +148,11 @@ receiptForm.addEventListener('submit',async event=>{
   if(!sent.ok&&![400,409].includes(sent.status))throw new Error('O arquivo não foi enviado. Confira a conexão e tente novamente.');
   const result=await callApi('/api/orders/'+pending.order.id+'/receipt-complete',{receipt_id:uploadAttempt.receipt_id},headers);
   completed={reference:result.reference};pending=null;attempt=null;uploadAttempt=null;persistAttempt();
-  window.suquinhosCart.clear();receiptForm.reset();
+  try{sessionStorage.removeItem(cartSessionKey);}catch{}
+  try{
+   if(cart&&localStorage.getItem(cartStorageKey)===cart.cart)localStorage.removeItem(cartStorageKey);
+  }catch{}
+  cart=null;receiptForm.reset();updateCheckout();
   checkoutStatus.textContent='Comprovante recebido. A família vai conferir o crédito antes de confirmar a encomenda.';
   document.querySelector('#checkout-done').scrollIntoView({behavior:'smooth'});
  }catch(error){
@@ -144,12 +161,14 @@ receiptForm.addEventListener('submit',async event=>{
  }finally{busy=false;updateCheckout();}
 });
 document.querySelector('#new-order').addEventListener('click',()=>{
- completed=null;persistAttempt();updateCheckout();loadCatalog();
+ completed=null;persistAttempt();
+ window.location.assign('../index.html#cardapio');
 });
-window.addEventListener('cartchange',updateCheckout);
 try{
+ cart=JSON.parse(sessionStorage.getItem(cartSessionKey)||'null');
  const saved=JSON.parse(sessionStorage.getItem(sessionKey)||'null');
  if(saved){attempt=saved.attempt;pending=saved.pending;uploadAttempt=saved.uploadAttempt;completed=saved.completed;}
+ if(cart&&completed){completed=null;persistAttempt();}
  if(attempt?.body){
   checkoutForm.elements.customer_name.value=attempt.body.customer.name;
   checkoutForm.elements.customer_phone.value=attempt.body.customer.phone;

@@ -26,7 +26,6 @@ try {
   storageStatus.textContent = "Não foi possível recuperar o carrinho salvo. Você pode começar um novo.";
 }
 function saveCart() {
-  storageStatus.classList.remove('cart-deadline');
   try {
     if (cart.size) localStorage.setItem(storageKey, JSON.stringify([...cart]));
     else localStorage.removeItem(storageKey);
@@ -54,15 +53,10 @@ const cartTotal = () => [...cart].reduce((sum, [key, quantity]) => {
   const { flavor, volume } = parseCartKey(key);
   return sum + quantity * volumePrice(flavor, volume);
 }, 0);
-window.suquinhosCart = {
-  hasItems: () => cart.size > 0,
-  items: () => {
-    if ([...cart.keys()].some(key => parseCartKey(key).volume !== defaultVolume)) return [];
-    return [...cart].map(([key, quantity]) => ({ product_id: productIds[parseCartKey(key).flavor], quantity }));
-  },
-  total: cartTotal,
-  clear: () => { cart.clear(); saveCart(); renderCart(); }
-};
+function checkoutItems() {
+  if ([...cart.keys()].some(key => parseCartKey(key).volume !== defaultVolume)) return [];
+  return [...cart].map(([key, quantity]) => ({ product_id: productIds[parseCartKey(key).flavor], quantity }));
+}
 window.addEventListener("catalogready", event => {
   liveProducts = event.detail.products || [];
   for (const price of document.querySelectorAll("[data-price-for]")) {
@@ -160,36 +154,29 @@ emptyCartLink.addEventListener("click", () => cartDialog.close());
 cartDialog.addEventListener("click", event => {
   if (event.target === cartDialog) cartDialog.close();
 });
-const orderTimeFormat = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "America/Sao_Paulo",
-  weekday: "short",
-  hour: "numeric",
-  hourCycle: "h23"
-});
-
-function ordersAreClosed() {
-  const parts = orderTimeFormat.formatToParts(new Date());
-  const weekday = parts.find(part => part.type === "weekday").value;
-  const hour = Number(parts.find(part => part.type === "hour").value);
-  return weekday === "Sat" || weekday === "Sun" || (weekday === "Fri" && hour >= 18);
-}
-
-function refreshOrderDeadline() {
-  if (!storageStatus.classList.contains("cart-deadline") || ordersAreClosed()) return;
-  storageStatus.classList.remove("cart-deadline");
-  storageStatus.textContent = "";
-}
-
-document.addEventListener("visibilitychange", refreshOrderDeadline);
-setInterval(refreshOrderDeadline, 1000);
-
 finalizeButton.addEventListener("click", () => {
   if (!cart.size) return;
-  refreshOrderDeadline();
-  if (ordersAreClosed()) {
-    storageStatus.classList.add('cart-deadline');
-    storageStatus.textContent = "Você só pode pedir até Sexta antes de 18:00";
-    return;
+  const items = checkoutItems();
+  try {
+    const checkout = JSON.parse(sessionStorage.getItem("suquinhos-checkout-v1") || "null");
+    if (checkout?.pending) {
+      window.location.assign("pages/pagamento.html");
+      return;
+    }
+    if (items.length) {
+      sessionStorage.setItem("suquinhos-checkout-cart-v1", JSON.stringify({
+        items,
+        total: cartTotal(),
+        cart: JSON.stringify([...cart])
+      }));
+      window.location.assign("pages/pagamento.html");
+      return;
+    }
+  } catch {
+    if (items.length) {
+      storageStatus.textContent = "Permita o armazenamento nesta aba para abrir a página de pagamento.";
+      return;
+    }
   }
 
   const orderLines = [...cart].map(([key, quantity]) => {
@@ -207,3 +194,14 @@ finalizeButton.addEventListener("click", () => {
   window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 });
 renderCart();
+window.addEventListener("pageshow", event => {
+  if (event.persisted) window.location.reload();
+});
+if (window.location.protocol !== "file:") {
+  fetch("/api/catalog", { cache: "no-store" })
+    .then(response => response.ok ? response.json() : null)
+    .then(catalog => {
+      if (catalog) window.dispatchEvent(new CustomEvent("catalogready", { detail: catalog }));
+    })
+    .catch(() => {});
+}

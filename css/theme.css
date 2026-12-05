@@ -130,11 +130,11 @@
   border-color: var(--line);
 }
 
-[data-theme="dark"] :is(.monthly-ranking li:first-child, .order-info, .cart-item-image) {
+[data-theme="dark"] :is(.order-info, .cart-item-image) {
   background: var(--orange-light);
 }
 
-[data-theme="dark"] :is(.hero h1 span, .promo-price strong, .price-note, .order-info, .checkout-warning) {
+[data-theme="dark"] :is(.hero h1 span, .promo-price strong, .order-info, .checkout-warning) {
   color: #ffcb8b;
 }
 
@@ -226,7 +226,7 @@
   background: #52352a;
 }
 
-[data-theme="dark"] :is(.button, .cart-link, .carousel-arrow, .promo-copy a):hover,
+[data-theme="dark"] :is(.button, .cart-link, .promo-copy a):hover,
 [data-theme="dark"] .cart-dialog .finalize-button:enabled:hover {
   border-color: #2c7546;
   background: #2c7546;

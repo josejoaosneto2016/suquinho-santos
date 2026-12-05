@@ -8,7 +8,9 @@
   <link rel="apple-touch-icon" href="assets/icons/suquinhos-180.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Suquinhos">
-  <title>Suquinhos Santos | Sucos naturais</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/checkout.css"><link rel="stylesheet" href="css/mobile.css"><link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/phone.css" media="(max-width: 599px)"><script src="js/theme.js"></script><script src="js/app.js" defer></script><script src="js/install.js" defer></script><script src="js/checkout-validation.js" defer></script><script src="js/checkout.js" defer></script>
+  <title>Suquinhos Santos | Sucos naturais</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/mobile.css"><link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/phone.css" media="(max-width: 599px)"><script src="js/theme.js"></script><script src="js/app.js" defer></script><script src="js/install.js" defer></script>
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/header.css">
 </head>
 <body>
   <header class="site-header"><a class="brand" href="index.html"><img src="assets/images/logo-cabecalho.png" width="192" height="139" alt=""><span>Suquinhos Santos<small class="mobile-mode" id="mobile-mode">Loja no celular</small></span></a><nav class="header-actions" aria-label="Acesso rápido"><a class="admin-link" href="pages/painel.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"></path></svg><span>Área Restrita</span></a>
@@ -24,8 +26,14 @@
           <h1 id="hero-title">Suco natural para <span>todo dia.</span></h1>
           <p>Sucos feitos por encomenda, com entrega às segundas.</p>
           <div class="hero-actions">
-            <a class="button hero-cta" href="#cardapio">Escolher meu suco</a>
-            <a class="button hero-whatsapp" href="https://wa.me/5598988671035" target="_blank" rel="noopener noreferrer">Converse com agente no WhatsApp</a>
+            <a class="button hero-cta" href="#cardapio">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+              Ver cardápio
+            </a>
+            <a class="button hero-whatsapp" href="https://wa.me/5598988671035" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19.5 3 21l1.4-4.4a8.5 8.5 0 1 1 2.6 2.9Z"/><path d="M9 8.5c0 3.3 3.2 6.5 6.5 6.5l1-1.8-2.6-1.1-1 1c-1.1-.5-2-1.4-2.5-2.5l1-1L10.3 7 9 8.5Z"/></svg>
+              Converse com a gente no WhatsApp
+            </a>
           </div>
         </div>
         <div class="hero-photo">
@@ -34,8 +42,9 @@
       </div>
       <aside class="monthly-ranking" aria-labelledby="monthly-ranking-title">
         <div class="ranking-heading">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v6m-4 0h8"/></svg>
           <div>
-            <p class="eyebrow">Novembro</p>
+            <p class="eyebrow">Dezembro</p>
             <h2 id="monthly-ranking-title">Sucos mais vendidos</h2>
           </div>
         </div>
@@ -44,7 +53,7 @@
             <span class="ranking-position" aria-label="1º lugar">1</span>
             <img class="ranking-photo" src="assets/images/ranking-laranja.png" width="44" height="44" alt="">
             <span class="ranking-flavor">Laranja</span>
-            <span class="ranking-sales">60 vendidos</span>
+            <span class="ranking-sales">0 vendidos</span>
           </li>
           <li>
             <span class="ranking-position" aria-label="2º lugar">2</span>
@@ -107,7 +116,7 @@
         <span class="sr-only" id="carousel-status" aria-live="polite">Destaque 1 de 3</span>
       </div>
     </section>
-    <section class="menu-section" id="cardapio"><div class="section-heading"><h2>Escolha seu suco</h2><p class="price-note">Porções de 100 a 500 ml</p></div>
+    <section class="menu-section" id="cardapio"><div class="section-heading"><h2>Escolha seu suco</h2><p class="price-note">Porções de 300 a 500 ml</p></div>
       <div class="flavors">
         <article class="flavor-card flavor-orange" id="sabor-laranja">
           <div class="fruit fruit-orange"><img src="assets/images/suco-laranja.png" alt="Copo de suco de laranja com fatias da fruta" loading="lazy" decoding="async"></div>
@@ -188,15 +197,12 @@
           <p id="cart-status" role="status"></p>
           <noscript><p>Ative o JavaScript para usar o carrinho.</p></noscript>
           <a class="button empty-cart-link" id="empty-cart-link" href="#cardapio">Ver cardápio</a>
-          <button class="button finalize-button" id="finalize-order" type="button" disabled hidden>Finalizar pelo WhatsApp</button>
+          <button class="button finalize-button" id="finalize-order" type="button" disabled hidden>Finalizar compra</button>
           <button class="clear-cart-button" id="clear-cart" type="button" hidden>Limpar carrinho</button>
         </div>
       </section>
     </dialog>
-    <section class="checkout-section" id="encomendar" hidden><div class="checkout-card"><p class="eyebrow">Sua encomenda</p><h2 id="checkout-title" tabindex="-1">Vamos combinar os suquinhos?</h2><p id="checkout-cycle">Consultando a próxima entrega…</p><p id="checkout-status" role="status"></p>
-    <form id="checkout-form"><label for="customer-name">Seu nome</label><input id="customer-name" name="customer_name" autocomplete="name" minlength="2" maxlength="100" placeholder="Como podemos chamar você?" aria-describedby="customer-name-error" required><p class="field-error" id="customer-name-error" aria-live="polite"></p><label for="customer-phone">Telefone para combinar a entrega</label><input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="24" placeholder="(98) 98822-2276" aria-describedby="customer-phone-hint customer-phone-error" required><p class="field-hint" id="customer-phone-hint" aria-live="polite">Digite o DDD e o número: 10 dígitos para fixo ou 11 para celular.</p><p class="field-error" id="customer-phone-error" aria-live="polite"></p><label for="delivery-notes">Onde combinamos de entregar? (opcional)</label><textarea id="delivery-notes" name="delivery_notes" maxlength="500" aria-describedby="delivery-notes-error" placeholder="Ex.: entregar junto com os sucos da vovó"></textarea><p class="field-error" id="delivery-notes-error" aria-live="polite"></p><p>Entrega sem taxa. O pedido só será confirmado após a família conferir o Pix. Usaremos seu nome, telefone e observação apenas para organizar esta encomenda.</p><button class="button" id="checkout-submit" type="submit" disabled>Reservar pedido e ver Pix</button></form>
-    <div id="payment-box" hidden><h3>Agora faça o Pix</h3><dl class="pix-summary"><dt>Seu pedido</dt><dd id="payment-reference"></dd><dt>Total a pagar</dt><dd><strong id="payment-total"></strong></dd><dt>Recebedor</dt><dd id="payment-receiver"></dd><dt>Entrega na segunda</dt><dd id="payment-delivery"></dd></dl><label for="payment-key">Chave Pix (e-mail)</label><input id="payment-key" readonly><button class="button" id="copy-pix" type="button">Copiar chave Pix</button><p class="checkout-warning">Confira o recebedor no banco. Faça o Pix na encomenda e envie o comprovante até sexta às 18h. Envios posteriores dependem de conferência da família. Se já pagou, não faça outro Pix ao tentar enviar de novo.</p><form id="receipt-form"><label for="receipt">Comprovante Pix</label><input id="receipt" name="receipt" type="file" accept="image/png,image/jpeg,application/pdf" required><p>Captura de tela PNG/JPG ou PDF do banco, até 5 MB. O arquivo fica privado para conferência da família.</p><button class="button" id="receipt-button" type="submit">Enviar comprovante</button></form><p id="receipt-status" role="status"></p></div>
-    <div id="checkout-done" hidden><h3>Comprovante recebido!</h3><p>Seu protocolo: <strong id="completed-reference"></strong></p><p>A família vai conferir o crédito na conta e confirmar a encomenda. Obrigado!</p><button class="button" id="new-order" type="button">Fazer outra encomenda</button></div></div></section>
+
     <section class="install-section" aria-labelledby="install-title">
       <div class="install-intro">
         <img class="install-logo" src="assets/images/logo-cabecalho.png" width="192" height="139" alt="" loading="lazy">
@@ -228,8 +234,8 @@
       <h2 id="order-info-title">Informações do pedido</h2>
       <dl class="order-info-list">
         <div class="order-fact order-fact-deadline">
-          <dt>Prazo para encomendar</dt>
-          <dd><strong>Sexta-feira, 18h</strong></dd>
+          <dt>Prazo para a entrega de segunda</dt>
+          <dd><strong>Sexta-feira, 18h</strong><span>Depois desse horário, consulte a disponibilidade pelo WhatsApp.</span></dd>
         </div>
         <div class="order-fact order-fact-payment">
           <dt>Pagamento</dt>

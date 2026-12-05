@@ -1,0 +1,89 @@
+.site-header {
+  --header-start: #fffdf7;
+  --header-end: #ebf4e8;
+  --header-control: #164c2b;
+  --header-control-hover: #123e23;
+  --header-control-border: var(--header-control);
+  --header-outline: #b9cfbd;
+  min-height: 84px;
+  padding-inline: max(var(--mobile-gutter), calc((100% - 1200px) / 2));
+  border-bottom-color: var(--header-outline);
+  background: linear-gradient(105deg, var(--header-start) 36%, var(--header-end));
+  box-shadow: 0 4px 18px #203d2714;
+}
+
+[data-theme="dark"] .site-header {
+  --header-start: #18281f;
+  --header-end: #21372b;
+  --header-control-border: #739b68;
+  --header-outline: #526d5a;
+  border-bottom-color: var(--header-outline);
+  background: linear-gradient(105deg, var(--header-start) 36%, var(--header-end));
+}
+
+.site-header .brand {
+  gap: clamp(.5rem, 1.2vw, .9rem);
+  letter-spacing: -.02em;
+}
+
+.site-header .brand img {
+  width: clamp(54px, 8vw, 72px);
+  filter: drop-shadow(0 3px 3px #60411f26);
+}
+
+.site-header .header-actions { gap: clamp(6px, 1.2vw, 12px); }
+
+.site-header .header-actions :is(.admin-link, .theme-toggle, .cart-link) {
+  min-height: 48px;
+  border-radius: 14px;
+  border-color: var(--header-control-border);
+  background: var(--header-control);
+  color: #fff;
+}
+
+.site-header .header-actions :is(.admin-link, .theme-toggle, .cart-link):hover {
+  background: var(--header-control-hover);
+}
+
+.site-header .header-actions .theme-toggle {
+  flex-basis: 48px;
+  width: 48px;
+}
+
+.site-header .header-actions .cart-link {
+  box-shadow: 0 3px 8px #164c2b30;
+}
+
+.site-header .cart-link .cart-count {
+  min-width: 25px;
+  height: 25px;
+  background: #fff;
+  color: var(--header-control);
+}
+
+@media (max-width: 599px) {
+  .site-header {
+    min-height: 70px;
+    padding-inline: 12px;
+  }
+
+  .site-header .brand { gap: 5px; }
+  .site-header .brand img { width: clamp(34px, 10vw, 46px); }
+  .site-header .header-actions { gap: 5px; }
+  .site-header .header-actions .admin-link svg { display: block; }
+
+  .site-header .header-actions :is(.admin-link, .theme-toggle, .cart-link) {
+    min-height: 44px;
+    border-radius: 12px;
+  }
+
+  .site-header .header-actions .theme-toggle {
+    flex-basis: 44px;
+    width: 44px;
+  }
+
+  .site-header .cart-link .cart-count {
+    min-width: 21px;
+    height: 21px;
+  }
+}

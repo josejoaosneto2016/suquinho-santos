@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1f6b3b"><meta name="robots" content="noindex">
-  <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/icons/favicon.png"><link rel="apple-touch-icon" href="../assets/icons/suquinhos-180.png">
+  <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/images/logo.png"><link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/panel.css">
   <title>Painel da família | Suquinhos Santos</title><script src="../js/panel.js" defer></script>
 </head>
@@ -12,7 +12,7 @@
   <main class="panel-main">
     <section id="login-section" class="login-card" aria-labelledby="login-title">
       <div class="login-brand">
-        <img src="../assets/images/logo-cabecalho.png" width="192" height="139" alt="">
+        <img src="../assets/images/logo.png" width="76" height="76" alt="">
         <div><p class="eyebrow">Área da família</p><h1 id="login-title">Vamos cuidar dos suquinhos?</h1></div>
       </div>
       <p class="login-intro">Entre para acompanhar os pedidos, organizar a produção e conferir o caixa da próxima entrega.</p>
@@ -27,21 +27,44 @@
     </section>
 
     <section id="dashboard" hidden aria-labelledby="panel-title">
-      <div class="panel-heading dashboard-welcome"><div><p class="eyebrow">Organização da família</p><h1 id="panel-title">Painel da família</h1><p id="greeting"></p></div><button class="button button-secondary" id="logout-button" type="button">Sair da conta</button></div>
+      <div class="panel-heading dashboard-welcome">
+        <div>
+          <h1 id="panel-title">Painel da família</h1>
+          <p id="greeting"></p>
+          <p class="dashboard-intro">Acompanhe os pedidos, organize a produção e confira o caixa de cada entrega.</p>
+        </div>
+        <button class="button button-secondary" id="logout-button" type="button">Sair da conta</button>
+      </div>
       <p id="panel-status" class="panel-status" role="status" aria-live="polite"></p>
-      <aside class="panel-notice"><strong>Conferência do Pix</strong><span>Confira o crédito na conta antes de confirmar o pagamento. O envio do comprovante, por si só, não confirma a venda.</span></aside>
+      <nav class="panel-nav" aria-label="Ir para uma seção do painel">
+        <a href="#orders-section">Ver pedidos</a>
+        <a href="#production-section">Ver produção</a>
+        <a href="#cash-section">Ver caixa</a>
+      </nav>
+      <aside class="panel-notice dashboard-notice">
+        <strong>Antes de confirmar um Pix</strong>
+        <span>Compare o valor do pedido com o crédito no extrato bancário. Confirme o pagamento no pedido só depois de localizar o crédito.</span>
+      </aside>
 
       <section class="panel-card cycle-card" aria-labelledby="cycle-title">
-        <div class="panel-heading"><div><p class="eyebrow">Acompanhe a semana</p><h2 id="cycle-title">Próxima entrega</h2></div><button class="button button-secondary" id="refresh-button" type="button">Atualizar dados</button></div>
-        <label for="cycle-select">Rodada de encomendas</label><select id="cycle-select" aria-label="Escolher rodada de encomendas"></select>
-        <div id="cycle-actions" class="cycle-actions"></div>
+        <div class="panel-heading"><div><p class="eyebrow">Rodada selecionada</p><h2 id="cycle-title">Próxima entrega</h2></div><button class="button button-secondary" id="refresh-button" type="button">Atualizar dados</button></div>
+        <div class="cycle-controls">
+          <div>
+            <label for="cycle-select">Rodada de encomendas</label>
+            <select id="cycle-select" aria-describedby="cycle-hint"></select>
+            <p id="cycle-hint" class="muted">A rodada escolhida define os pedidos e os valores exibidos no painel.</p>
+          </div>
+          <div id="cycle-actions" class="cycle-actions"></div>
+        </div>
         <details><summary>Criar uma rodada de encomendas</summary><form id="cycle-form"><label for="delivery-date">Segunda-feira da entrega</label><input id="delivery-date" name="delivery_date" type="date" required><p>O fechamento fica programado para a sexta anterior, às 18h. A rodada começa como rascunho e só recebe encomendas depois que você a abrir.</p><button id="create-cycle" class="button" type="submit">Criar rodada</button></form></details>
       </section>
 
-      <section aria-labelledby="metrics-title"><div class="section-heading panel-section-heading"><div><p class="eyebrow">Visão rápida</p><h2 id="metrics-title">Resumo da rodada</h2></div></div><div id="metrics" class="metrics"></div></section>
+      <section class="panel-card" aria-labelledby="metrics-title">
+        <div class="section-heading panel-section-heading"><h2 id="metrics-title">Resumo da rodada</h2></div>
+        <div id="metrics" class="metrics"></div>
+      </section>
       <section class="panel-card" aria-labelledby="monthly-sales-title"><div class="section-heading panel-section-heading"><div><p class="eyebrow">Sabores escolhidos</p><h2 id="monthly-sales-title">Vendas de novembro de 2026</h2></div></div><p class="muted">Quantidade de garrafas vendidas em cada sabor.</p><div id="monthly-sales" class="metrics" aria-live="polite"></div></section>
 
-      <nav class="panel-nav" aria-label="Ir para uma seção do painel"><a href="#orders-section">Pedidos</a><a href="#production-section">Produção</a><a href="#cash-section">Caixa</a></nav>
       <section class="panel-card panel-data-card" id="orders-section"><div class="section-heading panel-section-heading"><div><p class="eyebrow">Acompanhe os clientes</p><h2>Pedidos da rodada</h2></div></div><div id="orders-list"></div></section>
       <section class="panel-card panel-data-card" id="production-section"><div class="section-heading panel-section-heading"><div><p class="eyebrow">Prepare para a entrega</p><h2>Para produzir</h2></div></div><p class="muted">A lista reúne pedidos pagos e confirmados ou em produção. Pedidos entregues e cancelados não aparecem aqui.</p><ul id="production-list"></ul></section>
       <section class="panel-card panel-data-card" id="cash-section"><div class="section-heading panel-section-heading"><div><p class="eyebrow">Entradas e saídas</p><h2>Caixa da rodada</h2></div></div><p class="muted">Movimentos registrados para esta entrega. O total líquido não inclui saldo inicial nem outros movimentos, então não representa o lucro total.</p><div id="cash-list"></div></section>
