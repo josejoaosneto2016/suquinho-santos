@@ -64,6 +64,7 @@ function updateCheckout(){
  checkoutForm.hidden=Boolean(pending||completed)||!cart?.items.length;
  paymentBox.hidden=!pending;
  document.querySelector('#checkout-done').hidden=!completed;
+ document.querySelector('#encomendar').hidden=Boolean(completed);
  checkoutButton.disabled=busy||!catalog?.can_order||!cart?.items.length;
  if(pending){
   const order=pending.order;
@@ -153,7 +154,7 @@ receiptForm.addEventListener('submit',async event=>{
    if(cart&&localStorage.getItem(cartStorageKey)===cart.cart)localStorage.removeItem(cartStorageKey);
   }catch{}
   cart=null;receiptForm.reset();updateCheckout();
-  checkoutStatus.textContent='Comprovante recebido. A família vai conferir o crédito antes de confirmar a encomenda.';
+  document.querySelector('#completed-title').focus({preventScroll:true});
   document.querySelector('#checkout-done').scrollIntoView({behavior:'smooth'});
  }catch(error){
   status.textContent=error.message||'Falha de conexão. Tente enviar de novo; não precisa fazer outro Pix.';
