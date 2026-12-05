@@ -7,6 +7,10 @@ const sessionKey='suquinhos-checkout-v1';
 const cartSessionKey='suquinhos-checkout-cart-v1';
 const cartStorageKey='suquinhos-santos-cart-v1';
 let cart=null;
+let deliveryAddress;
+try{deliveryAddress=localStorage.getItem('suquinhos-delivery-address-v1');}catch{}
+try{deliveryAddress||=sessionStorage.getItem('suquinhos-delivery-address-v1');}catch{}
+const canDeliver=window.suquinhosDeliveryArea.accepts(deliveryAddress);
 const validation=window.suquinhosValidation;
 const customerFields=['customer_name','customer_phone','delivery_notes'];
 const fieldLabels={customer_name:'nome',customer_phone:'telefone',delivery_notes:'observação de entrega'};
@@ -61,11 +65,11 @@ async function callApi(path,body,headers={}){
  return data;
 }
 function updateCheckout(){
- checkoutForm.hidden=Boolean(pending||completed)||!cart?.items.length;
+ checkoutForm.hidden=Boolean(pending||completed)||!cart?.items.length||!canDeliver;
  paymentBox.hidden=!pending;
  document.querySelector('#checkout-done').hidden=!completed;
  document.querySelector('#encomendar').hidden=Boolean(completed);
- checkoutButton.disabled=busy||!catalog?.can_order||!cart?.items.length;
+ checkoutButton.disabled=busy||!catalog?.can_order||!cart?.items.length||!canDeliver;
  if(pending){
   const order=pending.order;
   document.querySelector('#payment-reference').textContent=order.reference;
@@ -78,6 +82,11 @@ function updateCheckout(){
  if(completed)document.querySelector('#completed-reference').textContent=completed.reference;
 }
 async function loadCatalog(){
+ if(!canDeliver&&!pending&&!completed){
+  document.querySelector('#checkout-cycle').textContent='';
+  checkoutStatus.textContent='Volte ao cardápio para informar um endereço no Parque Shalom ou no Calhau.';
+  return;
+ }
  if(!cart?.items.length&&!pending&&!completed){
   document.querySelector('#checkout-cycle').textContent='';
   checkoutStatus.textContent='Adicione sucos ao carrinho e volte para finalizar a compra.';
@@ -105,7 +114,7 @@ async function loadCatalog(){
 }
 checkoutForm.addEventListener('submit',async event=>{
  event.preventDefault();if(busy)return;
- if(!cart?.items.length||!catalog?.can_order)return;
+ if(!cart?.items.length||!catalog?.can_order||!canDeliver)return;
  submitted=true;
  const errors=showFieldErrors(),invalidFields=Object.keys(errors);
  if(invalidFields.length){
@@ -176,11 +185,6 @@ try{
   checkoutForm.elements.delivery_notes.value=attempt.body.delivery_notes;
  }
 }catch{checkoutStatus.textContent='Não foi possível recuperar o andamento desta aba.';}
-if(!attempt?.body){
- let address;
- try{address=localStorage.getItem('suquinhos-delivery-address-v1');}catch{}
- try{address||=sessionStorage.getItem('suquinhos-delivery-address-v1');}catch{}
- if(address)checkoutForm.elements.delivery_notes.value=address;
-}
+if(!attempt?.body&&canDeliver)checkoutForm.elements.delivery_notes.value=deliveryAddress;
 checkoutForm.elements.customer_phone.value=validation.formatPhone(checkoutForm.elements.customer_phone.value);
 updatePhoneHint();updateCheckout();loadCatalog();

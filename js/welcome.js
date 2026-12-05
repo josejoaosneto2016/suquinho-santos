@@ -5,10 +5,16 @@ const addressKey = 'suquinhos-delivery-address-v1';
 
 form.addEventListener('submit', event => {
   event.preventDefault();
-  const parts = address.value.trim().split(/\s+[-–—]\s+/).map(part => part.trim());
+  const parts = window.suquinhosDeliveryArea.parts(address.value);
   if (parts.length !== 4 || parts.some(part => !/^[\p{L}\p{N} .’'ºª-]+$/u.test(part) || !/\p{L}/u.test(part))) {
     address.setAttribute('aria-invalid', 'true');
     feedback.textContent = 'Preencha as quatro partes na ordem do exemplo e separe cada uma com espaço, hífen e espaço.';
+    address.focus();
+    return;
+  }
+  if (!window.suquinhosDeliveryArea.accepts(address.value)) {
+    address.setAttribute('aria-invalid', 'true');
+    feedback.textContent = 'No momento, entregamos somente nos bairros Parque Shalom e Calhau.';
     address.focus();
     return;
   }
