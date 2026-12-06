@@ -15,7 +15,7 @@ passwordToggle?.addEventListener('click', () => {
 });
 const money = value => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value / 100);
 const labels = { received: 'Recebido', confirmed: 'Confirmado', production: 'Em produção', delivered: 'Entregue', cancelled: 'Cancelado', pending: 'Aguardando Pix', review: 'Conferir comprovante', paid: 'Pago', divergent: 'Pagamento com divergência', refunded: 'Reembolsado' };
-const monthlySales = [['Laranja', 60], ['Laranja com Acerola', 0], ['Acerola', 0]];
+const monthlySales = [['Laranja', 0], ['Laranja com Acerola', 0], ['Acerola', 0]];
 
 async function api(path, body) {
   const response = await fetch(path, { method: body ? 'POST' : 'GET', credentials: 'same-origin', cache: 'no-store', ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) });
