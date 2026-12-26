@@ -6,47 +6,63 @@
   <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../assets/images/logo.png"><link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/panel.css">
   <title>Painel da família | Suquinhos Santos</title><script src="../js/panel.js" defer></script>
+  <link rel="stylesheet" href="../css/familia.css">
+  <link rel="stylesheet" href="../css/buttons.css">
 </head>
-<body>
-  <header class="site-header panel-site-header"><a class="brand" href="../index.html"><img src="../assets/images/logo.png" alt=""><span>Suquinhos Santos</span></a><a class="button panel-menu-link" href="../index.html">Voltar ao cardápio</a></header>
+<body id="inicio">
+  <header class="site-header panel-site-header"><a class="brand" href="../index.html"><img src="../assets/images/logo-cabecalho.png" alt=""><span>Suquinhos Santos</span></a><a class="button panel-menu-link" href="../index.html#cardapio">Voltar ao cardápio</a></header>
   <main class="panel-main">
     <section id="login-section" class="login-card" aria-labelledby="login-title">
-      <div class="login-brand">
-        <img src="../assets/images/logo.png" width="76" height="76" alt="">
-        <div><p class="eyebrow">Área da família</p><h1 id="login-title">Vamos cuidar dos suquinhos?</h1></div>
+      <div class="family-intro">
+        <img src="../assets/images/logo-cabecalho.png" width="192" height="139" alt="">
+        <p class="eyebrow">Área restrita</p>
+        <h1 id="login-title">Painel da família</h1>
+        <p>Organize a próxima entrega de segunda-feira.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8ZM9 9V6a3 3 0 0 1 6 0v3"/></svg><span><strong>Pedidos</strong>Confira as encomendas e os pagamentos.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v5l-3 4v8q0 1 1 1h8q1 0 1-1v-8l-3-4V3M7 13h10M7 18h10"/></svg><span><strong>Produção</strong>Veja quantas garrafas preparar por sabor.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h17v14H3zM3 6l14-4v4M21 11h-7v5h7z"/></svg><span><strong>Caixa</strong>Acompanhe as entradas e as despesas.</span></li>
+        </ul>
       </div>
-      <p class="login-intro">Entre para acompanhar os pedidos, organizar a produção e conferir o caixa da próxima entrega.</p>
+      <div class="family-access">
+        <h2>Entrar na conta</h2>
+        <p class="login-intro">Use seu e-mail e senha de acesso. Este painel é exclusivo para familiares autorizados.</p>
       <form id="login-form">
         <p id="connection-status" role="status" aria-live="polite">Conferindo a conexão…</p>
-        <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="username" maxlength="254" required>
-        <label for="password">Senha</label><div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required><button class="password-toggle" id="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false" aria-controls="password"><svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.2 12s3.5-6 9.8-6 9.8 6 9.8 6-3.5 6-9.8 6-9.8-6-9.8-6Z"></path><circle cx="12" cy="12" r="3"></circle><path class="eye-slash" d="m4 4 16 16"></path></svg></button></div>
-        <button class="button" id="login-button" type="submit" disabled>Entrar no painel</button>
+        <label for="email">E-mail</label><input placeholder="seu@email.com" id="email" name="email" type="email" autocomplete="username" maxlength="254" required>
+        <label for="password">Senha</label><div class="password-field"><input placeholder="Digite sua senha" id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required><button class="password-toggle" id="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false" aria-controls="password"><svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.2 12s3.5-6 9.8-6 9.8 6 9.8 6-3.5 6-9.8 6-9.8-6-9.8-6Z"></path><circle cx="12" cy="12" r="3"></circle><path class="eye-slash" d="m4 4 16 16"></path></svg></button></div>
+        <button class="button" id="login-button" type="submit" disabled>Entrar no painel →</button>
       </form>
-      <p class="login-help">Acesso para familiares autorizados. Para recuperar sua senha, fale com o responsável pelo aplicativo.</p>
+      <p class="login-help"><strong>Esqueceu a senha?</strong> Fale com o responsável pelo aplicativo para recuperar o acesso.</p>
       <noscript><p>Ative o JavaScript para entrar no painel.</p></noscript>
+      </div>
     </section>
 
     <section id="dashboard" hidden aria-labelledby="panel-title">
       <div class="panel-heading dashboard-welcome">
         <div>
-          <h1 id="panel-title">Painel da família</h1>
+          <p class="eyebrow">Área restrita · Suquinhos Santos</p><h1 id="panel-title">Painel da família</h1>
           <p id="greeting"></p>
-          <p class="dashboard-intro">Acompanhe os pedidos, organize a produção e confira o caixa de cada entrega.</p>
+          <p class="dashboard-intro"><span id="round-overview"></span></p>
         </div>
         <button class="button button-secondary" id="logout-button" type="button">Sair da conta</button>
       </div>
       <p id="panel-status" class="panel-status" role="status" aria-live="polite"></p>
+      <nav class="family-jump" aria-label="Seções da área restrita">
+        <a href="#rodada">Rodada</a><a href="#resumo">Resumo</a><a href="#monthly-sales-title">Sabores</a>
+        <a href="#orders-section">Pedidos</a><a href="#production-section">Produção</a><a href="#cash-section">Caixa</a>
+      </nav>
       <nav class="panel-nav" aria-label="Ir para uma seção do painel">
-        <a href="#orders-section">Ver pedidos</a>
-        <a href="#production-section">Ver produção</a>
-        <a href="#cash-section">Ver caixa</a>
+        <a href="#orders-section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8ZM9 9V6a3 3 0 0 1 6 0v3"/></svg><span><strong>Pedidos</strong>Confira as encomendas e os pagamentos.</span></a>
+        <a href="#production-section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v5l-3 4v8q0 1 1 1h8q1 0 1-1v-8l-3-4V3M7 13h10M7 18h10"/></svg><span><strong>Produção</strong>Veja quantas garrafas preparar por sabor.</span></a>
+        <a href="#cash-section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h17v14H3zM3 6l14-4v4M21 11h-7v5h7z"/></svg><span><strong>Caixa</strong>Acompanhe as entradas e as despesas.</span></a>
       </nav>
       <aside class="panel-notice dashboard-notice">
         <strong>Antes de confirmar um Pix</strong>
         <span>Compare o valor do pedido com o crédito no extrato bancário. Confirme o pagamento no pedido só depois de localizar o crédito.</span>
       </aside>
 
-      <section class="panel-card cycle-card" aria-labelledby="cycle-title">
+      <section id="rodada" class="panel-card cycle-card" aria-labelledby="cycle-title">
         <div class="panel-heading"><div><p class="eyebrow">Rodada selecionada</p><h2 id="cycle-title">Próxima entrega</h2></div><button class="button button-secondary" id="refresh-button" type="button">Atualizar dados</button></div>
         <div class="cycle-controls">
           <div>
@@ -56,18 +72,66 @@
           </div>
           <div id="cycle-actions" class="cycle-actions"></div>
         </div>
-        <details><summary>Criar uma rodada de encomendas</summary><form id="cycle-form"><label for="delivery-date">Segunda-feira da entrega</label><input id="delivery-date" name="delivery_date" type="date" required><p>O fechamento fica programado para a sexta anterior, às 18h. A rodada começa como rascunho e só recebe encomendas depois que você a abrir.</p><button id="create-cycle" class="button" type="submit">Criar rodada</button></form></details>
+        <details><summary>Programar uma nova entrega</summary><form id="cycle-form"><label for="delivery-date">Segunda-feira da entrega</label><input id="delivery-date" name="delivery_date" type="date" required><p>O fechamento fica programado para a sexta anterior, às 18h. A rodada começa como rascunho e só recebe encomendas depois que você a abrir.</p><button id="create-cycle" class="button" type="submit">Criar rodada</button></form></details>
       </section>
 
-      <section class="panel-card" aria-labelledby="metrics-title">
+      <section id="resumo" class="panel-card" aria-labelledby="metrics-title">
         <div class="section-heading panel-section-heading"><h2 id="metrics-title">Resumo da rodada</h2></div>
         <div id="metrics" class="metrics"></div>
       </section>
-      <section class="panel-card" aria-labelledby="monthly-sales-title"><div class="section-heading panel-section-heading"><div><p class="eyebrow">Sabores escolhidos</p><h2 id="monthly-sales-title">Vendas de dezembro de 2026</h2></div></div><p class="muted">Quantidade de garrafas vendidas em cada sabor.</p><div id="monthly-sales" class="metrics" aria-live="polite"></div></section>
+      <section class="panel-card" aria-labelledby="monthly-sales-title"><div class="section-heading panel-section-heading"><div><p class="eyebrow">Sabores escolhidos</p><h2 id="monthly-sales-title">Vendas por sabor</h2></div></div><p class="muted">Garrafas pagas na rodada selecionada, incluindo as já entregues. Cancelamentos ficam de fora.</p><div id="monthly-sales" class="metrics" aria-live="polite"></div></section>
 
-      <section class="panel-card panel-data-card" id="orders-section"><div class="section-heading panel-section-heading"><div><p class="eyebrow">Acompanhe os clientes</p><h2>Pedidos da rodada</h2></div></div><div id="orders-list"></div></section>
-      <section class="panel-card panel-data-card" id="production-section"><div class="section-heading panel-section-heading"><div><p class="eyebrow">Prepare para a entrega</p><h2>Para produzir</h2></div></div><p class="muted">A lista reúne pedidos pagos e confirmados ou em produção. Pedidos entregues e cancelados não aparecem aqui.</p><ul id="production-list"></ul></section>
-      <section class="panel-card panel-data-card" id="cash-section"><div class="section-heading panel-section-heading"><div><p class="eyebrow">Entradas e saídas</p><h2>Caixa da rodada</h2></div></div><p class="muted">Movimentos registrados para esta entrega. O total líquido não inclui saldo inicial nem outros movimentos, então não representa o lucro total.</p><div id="cash-list"></div></section>
+      <section class="panel-card panel-data-card" id="orders-section" aria-labelledby="orders-title">
+        <p class="eyebrow">Acompanhamento</p>
+        <h2 id="orders-title">Pedidos da rodada</h2>
+        <p class="muted">Aqui aparecem os pedidos em andamento. Entregues e cancelados saem desta lista.</p>
+        <div class="order-tools">
+          <label>Buscar pedido<input type="search" id="order-search" placeholder="Nome ou código do pedido" autocomplete="off"></label>
+          <label>Filtrar por situação<select id="order-filter">
+            <option value="">Todos em andamento</option>
+            <option value="pending">Aguardando Pix</option>
+            <option value="review">Conferir comprovante</option>
+            <option value="paid">Pago</option>
+            <option value="production">Em produção</option>
+            <option value="divergent">Pagamento com divergência</option>
+          </select></label>
+          <button type="button" class="button button-secondary" id="orders-reset">Limpar filtros</button>
+        </div>
+        <p id="orders-count" role="status"></p>
+        <div id="orders-list"></div>
+      </section>
+      <section class="panel-card panel-data-card" id="production-section" aria-labelledby="production-title">
+        <div class="batch-heading">
+          <div><p class="eyebrow">Produção da rodada</p><h2 id="production-title">Garrafas por sabor</h2></div>
+          <a href="#orders-section">Ver pedidos ↑</a>
+        </div>
+        <p class="muted">Só entram pedidos pagos e confirmados ou em produção. Entregas concluídas e cancelamentos saem da contagem.</p>
+        <div id="batch-summary" role="status"></div>
+        <ul id="production-list"></ul>
+        <details><summary>Como atualizar a produção?</summary>
+          <p>Em Pedidos, confira o sabor e a quantidade. Ao começar o preparo, selecione <strong>Colocar em produção</strong>. As garrafas continuam no total até você selecionar <strong>Marcar entregue</strong> depois da entrega.</p>
+          <p>Para cada pedido recebido pelo WhatsApp, confira se ele já consta no painel antes de contar as garrafas.</p>
+        </details>
+      </section>
+      <section class="panel-card panel-data-card" id="cash-section" aria-labelledby="cash-title">
+        <p class="eyebrow">Resumo financeiro</p>
+        <h2 id="cash-title">Caixa da rodada</h2>
+        <div id="cash-summary"></div>
+        <details>
+          <summary>Como interpretar os valores?</summary>
+          <p>O movimento líquido é a soma das entradas menos as saídas registradas nesta rodada. Ele não inclui o saldo inicial e não representa o lucro.</p>
+          <p>Entradas podem incluir aportes, e saídas podem incluir retiradas e reembolsos. Os estornos seguem a direção registrada no extrato. Pedidos aguardando Pix ainda não geram recebimentos.</p>
+        </details>
+        <div class="cash-heading"><h3>Extrato da rodada</h3><span id="cash-date"></span></div>
+        <div class="order-tools">
+          <label>Buscar lançamento<input id="cash-search" type="search" autocomplete="off" placeholder="Descrição, categoria ou código"></label>
+          <label>Movimentação<select id="cash-filter"><option value="">Todas</option><option value="in">Entradas</option><option value="out">Saídas</option></select></label>
+          <button type="button" class="button button-secondary" id="cash-reset">Limpar filtros</button>
+        </div>
+        <p id="cash-count" role="status"></p>
+        <div id="cash-list"></div>
+      </section>
+      <a class="family-top" href="#inicio">Voltar ao topo ↑</a>
     </section>
   </main>
 </body>

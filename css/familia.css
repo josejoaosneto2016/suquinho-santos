@@ -1,0 +1,87 @@
+body { background: #f6f8f2; }
+.panel-site-header { position: static; background: #fffef9; border-bottom: 1px solid #dce7dc; }
+.panel-site-header .brand img { width: 60px; height: auto; }
+.panel-menu-link { border-radius: 14px; }
+.panel-main { padding-top: clamp(16px,3vw,34px); }
+#login-section { border-radius: 30px; }
+.family-intro { background: radial-gradient(ellipse at left top,#286745,transparent 65%),#0c3e30; }
+.family-intro img { padding: 6px; background: #fff9e9; border-radius: 18px; }
+.family-access .login-help { line-height: 1.6; }
+.family-access #connection-status { border-left: 4px solid #f1ac39; }
+.panel-main :is(button,a,input,summary,select):focus-visible { outline: 3px solid #db9028; outline-offset: 3px; }
+.dashboard-welcome {
+  border-bottom: 4px solid #ffc761;
+  background: radial-gradient(circle at 80% 155%,transparent 26%,#ffffff0c 26% 36%,transparent 36% 43%,#ffffff0b 43% 55%,transparent 55%),linear-gradient(115deg,#103e29,#0c604a);
+}
+.dashboard-welcome .eyebrow { color: #ffdb8c; }
+.dashboard-welcome h1 { font-size: clamp(1.9rem,4vw,2.65rem); letter-spacing: -.04em; }
+.dashboard-welcome #logout-button { border-radius: 14px; padding: 10px 18px; }
+.panel-status { padding-inline: 5px; }
+.family-jump {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  position: sticky;
+  top: 6px;
+  z-index: 4;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid #d9e7db;
+  box-shadow: 0 6px 20px #113b2510;
+  border-radius: 16px;
+}
+.family-jump a,.family-top {
+  color: #194c32;
+  font-weight: 700;
+  font-size: .92rem;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  border-radius: 12px;
+}
+.family-jump a:hover,.family-top:hover { background: #edf6ec; }
+.family-jump a[aria-current] { background: #15543b; color: #fff; }
+.panel-main :is(.panel-card,#monthly-sales-title) { scroll-margin-top: 88px; }
+.panel-nav a { color: #415e4d; border-radius: 18px; }
+.panel-nav strong { color: #154c30; font-size: 1.13rem; }
+.panel-nav a:nth-child(2) svg { background: #fff0ce; color: #925106; }
+.panel-nav a:nth-child(3) svg { background: #e5f0fc; color: #264e7d; }
+.panel-card { border-radius: 24px; box-shadow: 0 8px 24px #14351b09; }
+.panel-card h2 { font-size: clamp(1.38rem,2.8vw,1.88rem); letter-spacing: -.035em; }
+.panel-card details { border-radius: 15px; }
+.panel-card summary { font-weight: 700; cursor: pointer; color: #164f34; }
+.panel-card .button { border-radius: 12px; }
+.cycle-controls { background: #f1f7ef; align-items: center; }
+.cycle-deadline span { font-size: 1.2rem; font-weight: 750; }
+.cycle-actions { border-left: 3px solid #ebaa40; padding-left: 16px; }
+#metrics, #monthly-sales { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.metric { background: #f8fbf7; border-radius: 16px; }
+#metrics .metric:last-child { background: #fff5e2; border-color: #efd4a9; }
+#metrics .metric:last-child strong { color: #894706; }
+.metrics .muted { grid-column: 1/-1; }
+#monthly-sales progress { width: 100%; height: 12px; accent-color: #147450; }
+#monthly-sales .metric:nth-child(2) progress { accent-color: #d38417; }
+#monthly-sales .metric:nth-child(3) progress { accent-color: #b64241; }
+#monthly-sales small { color: #506055; }
+#orders-section .record { box-shadow: 0 5px 16px #1338180c; }
+.order-products li { font-size: .94rem; }
+#batch-summary, #cash-summary > div { border-radius: 18px; }
+#cash-list .cash-row { padding-inline: 12px; }
+.family-top { width: fit-content; margin: 16px auto; padding: 0 20px; }
+@media(max-width:760px) {
+  .family-jump { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .family-jump a { font-size: .81rem; }
+  .panel-main :is(.panel-card,#monthly-sales-title) { scroll-margin-top: 120px; }
+  #metrics { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  #metrics .metric { padding: 12px; }
+  #metrics .metric strong { font-size: 1.13rem; }
+  #monthly-sales { grid-template-columns: 1fr; }
+  .panel-nav a { padding: 10px 12px; }
+  .panel-site-header .brand img { width: 40px; }
+  .panel-main .panel-card { padding: 15px; }
+}
+@media(max-width:380px) { #metrics { grid-template-columns: 1fr; } }
+@media(prefers-reduced-motion:no-preference) {
+  .family-jump a,.panel-card button:not(:disabled),.metric { transition: background-color .2s ease, transform .2s ease; }
+  .metric:hover,.panel-card button:enabled:hover { transform: translateY(-2px); }
+}

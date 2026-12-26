@@ -1,0 +1,70 @@
+.promo-section { --slide-width: min(89vw, 460px); padding-top: 18px; }
+.promo-section .promo-title { margin-bottom: 18px; }
+.promo-slide .promo-copy { padding: clamp(16px, 3vw, 34px); gap: 12px; }
+.promo-slide .promo-image {
+  position: relative;
+  box-shadow: none;
+  background: radial-gradient(circle, #fff8e6 0 44%, #ffffff70 44.5% 45%, transparent 45.5%),
+    linear-gradient(140deg,#fff3d9,var(--slide-photo));
+}
+.promo-image img { filter: drop-shadow(0 12px 12px #82330024); }
+.flavor-index {
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: var(--green-dark);
+}
+.flavor-index::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 4px;
+  margin: 0 9px 3px 0;
+  background: var(--slide-photo);
+  border-radius: 6px;
+}
+.promo-copy .size-options {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 9px;
+}
+.promo-copy .size-options a {
+  position: relative;
+  display: grid;
+  justify-self: stretch;
+  gap: 3px;
+  padding: 12px;
+  border-radius: 15px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--green-dark);
+  font-size: .82rem;
+}
+.size-options a::after {
+  content: "→";
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 1.1rem;
+}
+.size-options strong { font-size: clamp(1rem, 2vw, 1.28rem); }
+.promo-copy .size-options a:last-child,
+.promo-copy .size-options a:is(:hover,:focus-visible) {
+  background: linear-gradient(115deg,#154931,#086451);
+  color: white;
+  border-color: transparent;
+}
+.size-options a:last-child strong { color: #ffdb88; }
+.saving { font-size: .8rem; color: var(--muted); line-height: 1.45; }
+.promo-section .carousel-arrow { background: #155738; color: white; border-radius: 50%; }
+@media (min-width: 640px) {
+  .promo-section { --slide-width: min(89vw, 950px); }
+  .promo-slide { grid-template-columns: 46% 54%; grid-template-rows: minmax(360px, auto); }
+  .promo-image img { position: absolute; inset: 0; }
+  .promo-copy h3 { font-size: clamp(1.85rem,3.5vw,2.75rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .promo-slide img { transition: transform 450ms ease; }
+  .promo-slide:is(:hover,:focus-within) img { transform: scale(1.045); }
+}

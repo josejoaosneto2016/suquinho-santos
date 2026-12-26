@@ -57,8 +57,8 @@
 .site-header .cart-link .cart-count {
   min-width: 25px;
   height: 25px;
-  background: #fff;
-  color: var(--header-control);
+  background: #ffda86;
+  color: #433011;
 }
 
 @media (max-width: 599px) {
@@ -85,5 +85,132 @@
   .site-header .cart-link .cart-count {
     min-width: 21px;
     height: 21px;
+  }
+}
+
+.site-header .brand-caption, .store-links { display: none; }
+.site-header .header-actions :is(.admin-link, .theme-toggle) {
+  color: var(--green-dark);
+  background: var(--surface);
+  border: 1px solid var(--header-outline);
+}
+.site-header .header-actions :is(.admin-link, .theme-toggle):hover {
+  background: var(--green-soft);
+}
+.site-header .header-actions .theme-toggle { border-radius: 50%; }
+.site-header .header-actions .cart-link {
+  background: linear-gradient(115deg, #164c2b, #08705a);
+  box-shadow: inset 0 1px 0 #ffffff40, 0 5px 14px #10493330;
+}
+.site-header .cart-link .cart-count {
+  background: linear-gradient(145deg, #ffe7a6, #ffbf52);
+  color: #402909;
+  box-shadow: inset 0 1px 0 #ffffff80;
+}
+.site-header .header-actions .cart-link:hover { background: #104729; }
+#header-total:not(:empty) {
+  display: block;
+  color: #ffe2a2;
+  font-size: .82rem;
+  margin-top: 2px;
+}
+.site-header .cart-label { line-height: 1.1; text-align: left; }
+#como-pedir { scroll-margin-top: calc(105px + env(safe-area-inset-top)); }
+@media (min-width: 760px) {
+  .site-header .brand { font-size: 1.22rem; }
+  .site-header .brand-caption {
+    display: block;
+    margin-top: 5px;
+    font-size: .78rem;
+    letter-spacing: .025em;
+    font-weight: 600;
+    color: var(--muted);
+  }
+}
+@media (min-width: 1000px) {
+  .store-links {
+    display: flex;
+    margin-left: auto;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--header-outline);
+    border-radius: 24px;
+    background: var(--surface);
+  }
+  .store-links a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 20px;
+    color: var(--green-dark);
+    font-size: .92rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 9px 15px;
+  }
+  .store-links svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: var(--hero-icon, #b7530c);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  [data-theme="dark"] .store-links { --hero-icon: #ffcb8b; }
+  .store-links a:is(:hover, :focus-visible) { background: var(--green-soft); }
+  .store-links a { position: relative; }
+  .store-links a::after {
+    content: "";
+    position: absolute;
+    inset: auto 24% 3px;
+    height: 3px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #ef8520, #ffbf46, #ef8520);
+    transform: scaleX(0);
+    transform-origin: center;
+  }
+  .store-links a:is(:hover, :focus-visible, :active)::after {
+    transform: scaleX(1);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .store-links a { transition: transform 180ms ease-out; }
+    .store-links a::after { transition: transform 280ms cubic-bezier(.2,.75,.25,1); }
+    .store-links a:is(:hover, :focus-visible) { transform: translateY(-2px); }
+    .store-links a:active { transform: scale(.96); transition-duration: 80ms; }
+  }
+}
+
+@keyframes header-lock {
+  30% { transform: rotate(-14deg); }
+  60% { transform: rotate(10deg); }
+  80% { transform: rotate(-5deg); }
+}
+@keyframes header-cart {
+  35% { transform: translateX(3px) rotate(-8deg); }
+  70% { transform: translateX(-1px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .header-actions :is(.admin-link, .theme-toggle, .cart-link) {
+    transition: transform 220ms cubic-bezier(.2,.8,.3,1), box-shadow 220ms ease,
+      border-color 180ms ease, background-color 180ms ease;
+  }
+  .site-header .theme-toggle svg {
+    transition: transform 380ms cubic-bezier(.2,.85,.3,1.25);
+  }
+  .site-header .theme-toggle:focus-visible svg { transform: rotate(28deg); }
+  @media (hover: hover) and (pointer: fine) {
+    .site-header .header-actions :is(.admin-link, .theme-toggle, .cart-link):hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 16px #12412c29;
+    }
+    .site-header .admin-link:hover svg { animation: header-lock 420ms ease-out; }
+    .site-header .theme-toggle:hover svg { transform: rotate(32deg) scale(1.1); }
+    .site-header .cart-link:hover svg { animation: header-cart 450ms ease-out; }
+  }
+  .site-header .header-actions :is(.admin-link, .theme-toggle, .cart-link):active {
+    transform: scale(.95);
+    box-shadow: none;
+    transition-duration: 85ms;
   }
 }

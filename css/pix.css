@@ -1,0 +1,153 @@
+.checkout-page [hidden], .checkout-page :is(#checkout-status,#copy-status,#receipt-status,#checkout-cycle):empty { display:none !important; }
+.checkout-page { padding-bottom: 30px; }
+.checkout-card { overflow-wrap: anywhere; }
+.pix-banner {
+  display:flex;
+  gap:16px;
+  align-items:center;
+  padding:clamp(14px,3vw,28px);
+  border-radius:18px;
+  background:linear-gradient(115deg,#113e29,#096550);
+}
+.pix-banner img { width:clamp(50px,10vw,90px); height:auto; }
+.pix-banner .eyebrow { color:#ffdc91; margin:0 0 4px; }
+.pix-banner #checkout-title { color:white; margin:0; letter-spacing:-.04em; }
+.pix-steps {
+  display:grid;
+  grid-template-columns:1fr .8fr 1.4fr;
+  list-style:none;
+  gap:6px;
+  padding:0;
+  margin:20px 0;
+}
+.pix-steps li {
+  padding:8px 2px;
+  border-bottom:4px solid var(--line);
+  color:var(--muted);
+  font-weight:700;
+  text-align:center;
+  font-size:clamp(.73rem,2vw,.95rem);
+}
+.pix-steps [aria-current] { border-color:#f3a435; color:var(--green-dark); }
+.checkout-card h2 { font-size:clamp(1.18rem,3vw,1.48rem); margin:12px 0 4px; }
+.checkout-card :is(form,.pix-key) > * { min-width:0; }
+.checkout-card p { line-height:1.5; }
+#checkout-status, #copy-status, #receipt-status {
+  padding:12px 14px;
+  border-radius:12px;
+  border-left:4px solid #e9a23c;
+  background:var(--orange-light);
+  color:var(--ink);
+  font-weight:600;
+}
+#pix-items, .checkout-card .pix-summary {
+  display:grid;
+  gap:10px;
+  padding:18px;
+  background:var(--green-soft);
+  border-radius:16px;
+}
+#pix-items h2 { margin:0 0 4px; font-size:1.08rem; }
+#pix-items p { display:flex; justify-content:space-between; gap:8px; margin:0; }
+#pix-items strong { white-space:nowrap; }
+.checkout-card .pix-summary { grid-template-columns:auto minmax(0,1fr); align-items:center; }
+.pix-summary dd { text-align:right; margin:0; }
+#payment-total { font-size:1.5rem; color:var(--green-dark); }
+.pix-key { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; }
+.pix-key label, #copy-status { grid-column:1/-1; margin:0; }
+.checkout-card .button { border-radius:14px; padding:12px 18px; }
+.checkout-card input:focus-visible,.checkout-card textarea:focus-visible { outline:3px solid #eaa341; outline-offset:2px; }
+#payment-box .checkout-warning { border-left:4px solid #ecad53; padding:6px 14px; }
+#receipt-form { border-top:1px solid var(--line); padding-top:12px; }
+#receipt-form p { margin:0; }
+#receipt { border:2px dashed #79a88a; background:var(--green-soft); padding:16px; cursor:pointer; }
+#receipt::file-selector-button { padding:10px; background:#124c32; color:white; border:none; border-radius:10px; cursor:pointer; margin-right:10px; }
+#file-help { font-size:.89rem; color:var(--muted); }
+@media(max-width:560px) {
+  .pix-key,.checkout-card .pix-summary { grid-template-columns:minmax(0,1fr); }
+  .pix-summary dd { text-align:left; margin-bottom:6px; }
+  .pix-banner { gap:10px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .checkout-card .button { transition:transform .2s ease,box-shadow .2s ease; }
+  .checkout-card .button:enabled:hover { transform:translateY(-2px); box-shadow:0 5px 12px #10472c25; }
+}
+
+.checkout-page #checkout-done {
+  width: min(680px, 100% - 28px);
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 16px 44px #1038211c;
+  border: 1px solid var(--line);
+}
+.receipt-banner {
+  padding: 28px 20px;
+  background: radial-gradient(ellipse at top,#277451,transparent 70%),#103f2d;
+  border-bottom: 4px solid #ffca71;
+  color: white;
+}
+.receipt-banner .checkout-success-mark {
+  width: 66px;
+  background: #ffda8a;
+  box-shadow: 0 0 0 7px #ffffff17;
+}
+.receipt-banner .checkout-success-mark::before { border-color: #16432d; border-width: 5px; }
+#checkout-done .receipt-banner h1 { font-size: clamp(1.52rem,5vw,2.2rem); margin-bottom: 10px; }
+#review-message { color: #edfff4; max-width: 50ch; margin: auto; line-height: 1.5; }
+.receipt-body { padding: clamp(16px,4vw,32px); text-align: left; }
+.receipt-code, .receipt-data, .receipt-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.receipt-code {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--green-soft);
+  font-size: .9rem;
+}
+.receipt-code div { min-width: 0; }
+#completed-reference { color: var(--green-dark); font-size: 1.25rem; user-select: all; margin-top: 4px; }
+#copy-reference, .receipt-actions a {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--green-dark);
+  background: var(--surface);
+  color: var(--green-dark);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+#reference-feedback { color: var(--green-dark); font-size: .9rem; }
+#reference-feedback:empty { display: none; }
+.receipt-data { margin: 16px 0; }
+.receipt-data div { flex: 1 1 160px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; }
+.receipt-data dt { font-size: .86rem; color: var(--muted); }
+.receipt-data dd { margin: 4px 0 0; color: var(--green-dark); font-weight: 800; font-size: 1.2rem; }
+.receipt-body h2 { font-size: 1.25rem; margin: 22px 0 12px; color: var(--green-dark); }
+.receipt-next { padding: 0; list-style: none; margin-bottom: 22px; }
+.receipt-next li { padding: 0 0 12px 16px; border-left: 3px solid var(--line); line-height: 1.5; font-size: .94rem; }
+.receipt-next li:first-child { border-color: #eda333; }
+.receipt-next strong { display: block; color: var(--green-dark); }
+.receipt-actions > * { flex: 1 1 220px; font-size: .9rem; text-align: center; }
+#new-order { min-height: 48px; border-radius: 12px; }
+@keyframes receipt-in {
+  from { opacity: 0; transform: scale(.65); }
+  70% { transform: scale(1.08); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .receipt-banner .checkout-success-mark { animation: receipt-in .42s ease-out; }
+  .receipt-body :is(button,a) { transition: transform .2s ease; }
+  .receipt-body :is(button,a):hover { transform: translateY(-2px); }
+}
+@media(max-width: 480px) { #copy-reference { width: 100%; } }

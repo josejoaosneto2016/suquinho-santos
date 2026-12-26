@@ -1,0 +1,77 @@
+#informacoes-pedido {
+  border-top-width: 1px;
+  border-radius: 28px;
+  background: radial-gradient(ellipse at right top, #ffe2a95c, transparent 56%), var(--orange-light);
+  box-shadow: 0 12px 34px #6241190d;
+}
+#informacoes-pedido .eyebrow { margin: 0 0 6px; color: var(--green-dark); }
+#order-info-title {
+  color: var(--green-dark);
+  font-size: clamp(1.65rem,3vw,2.2rem);
+  letter-spacing: -.035em;
+  line-height: 1.14;
+  margin-bottom: 22px;
+}
+#informacoes-pedido .order-info-list { gap: 14px; }
+#informacoes-pedido .order-fact {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(16px,2vw,24px);
+  color: var(--ink);
+}
+.order-fact dt { display: flex; align-items: center; gap: 10px; font-size: .95rem; }
+.order-fact svg {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  border-radius: 14px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  background: color-mix(in srgb,var(--order-accent) 20%,transparent);
+}
+.order-fact dd { margin-top: 16px; gap: 9px; }
+.order-fact dd span { line-height: 1.55; color: var(--muted); }
+.order-contact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+  padding: 20px;
+  border-radius: 20px;
+  background: linear-gradient(115deg,#12412b,#08614b);
+  color: #fff;
+}
+.order-contact div { flex: 1 1 360px; }
+.order-contact strong { color: #ffdb91; font-size: 1.08rem; }
+.order-contact p { margin: 5px 0 0; font-size: .91rem; line-height: 1.5; color: #f1fcf4; }
+.order-contact a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  color: #183e27;
+  background: #ffcf7a;
+  font-size: .9rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+.order-contact a:is(:hover,:focus-visible) { background: #ffe1a4; }
+@media(max-width: 880px) {
+  #informacoes-pedido .order-info-list { grid-template-columns: 1fr; }
+  .order-contact a { width: 100%; }
+}
+@media(prefers-reduced-motion: no-preference) {
+  .order-contact a, .order-fact svg { transition: transform .22s ease, background-color .22s ease; }
+  .order-contact a:hover { transform: translateY(-2px); }
+  .order-contact a:active { transform: scale(.97); }
+  .order-fact:hover svg { transform: rotate(-6deg) scale(1.08); }
+}

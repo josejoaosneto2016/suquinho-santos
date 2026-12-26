@@ -1,7 +1,7 @@
 const priceInCents = 1200;
 const maxCartCount = 10;
 const defaultVolume = 500;
-const volumes = new Set([500, 400, 300, 200, 100]);
+const volumes = new Set([500, 1000]);
 const cart = new Map();
 const storageKey = "suquinhos-santos-cart-v1";
 const flavors = new Set([...document.querySelectorAll(".add-button")].map(button => button.dataset.flavor));
@@ -47,35 +47,62 @@ const cartLiveStatus = document.querySelector("#cart-live-status");
 const formatBRL = cents => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(cents / 100);
 let liveProducts = [];
 const productIds = { 'Laranja':'laranja', 'Laranja com acerola':'laranja-acerola', 'Acerola':'acerola' };
-const unitPrice = flavor => liveProducts.find(product=>product.id===productIds[flavor])?.price_cents ?? priceInCents;
-const volumePrice = (flavor, volume) => Math.round(unitPrice(flavor) * volume / defaultVolume);
+const formatVolume = volume => volume === 1000 ? "1 L" : "500 ml";
+const volumePrice = volume => volume === 1000 ? 2000 : priceInCents;
 const cartTotal = () => [...cart].reduce((sum, [key, quantity]) => {
   const { flavor, volume } = parseCartKey(key);
-  return sum + quantity * volumePrice(flavor, volume);
+  return sum + quantity * volumePrice(volume);
 }, 0);
 function checkoutItems() {
-  if ([...cart.keys()].some(key => parseCartKey(key).volume !== defaultVolume)) return [];
+  // O checkout online só conhece o produto de 500 ml.
+  for (const key of cart.keys()) {
+    const { flavor, volume } = parseCartKey(key);
+    if (volume !== defaultVolume) return [];
+    const product = liveProducts.find(item => item.id === productIds[flavor]);
+    if (product && product.price_cents !== priceInCents) return [];
+  }
   return [...cart].map(([key, quantity]) => ({ product_id: productIds[parseCartKey(key).flavor], quantity }));
 }
 window.addEventListener("catalogready", event => {
   liveProducts = event.detail.products || [];
-  for (const price of document.querySelectorAll("[data-price-for]")) {
-    price.textContent = formatBRL(unitPrice(price.dataset.priceFor));
-  }
   renderCart();
 });
 function renderCart() {
   const count = [...cart.values()].reduce((sum, quantity) => sum + quantity, 0);
+  const previousCount = Number(countEl.textContent);
   countEl.textContent = count;
+  if (count > previousCount && countEl.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    countEl.animate([
+      { transform: "scale(1)" },
+      { transform: "translateY(-2px) scale(1.22)", offset: .4 },
+      { transform: "scale(.96)", offset: .75 },
+      { transform: "scale(1)" }
+    ], { duration: 360, easing: "ease-out" });
+  }
+  const subtotal = formatBRL(cartTotal());
+  document.querySelector("#header-total").textContent = count ? subtotal : "";
   totalCountEl.textContent = `${count} ${count === 1 ? "garrafa" : "garrafas"}`;
   openCartButton.setAttribute("aria-label", `Abrir carrinho, ${count} ${count === 1 ? "item" : "itens"}`);
   finalizeButton.disabled = count === 0;
   finalizeButton.hidden = count === 0;
+  finalizeButton.textContent = count && !checkoutItems().length ? "Finalizar pelo WhatsApp" : "Finalizar compra";
   clearCartButton.hidden = count === 0;
   emptyCartLink.hidden = count > 0;
+  cartDialog.classList.toggle("is-empty", !count);
+  const liters = [...cart].reduce((n, [key, qty]) => n + (parseCartKey(key).volume === 1000 ? qty : 0), 0);
+  const saving = document.querySelector("#cart-saving");
+  saving.hidden = !liters;
+  saving.textContent = liters ? `Você economiza ${formatBRL(liters * (2 * volumePrice(500) - volumePrice(1000)))} em relação ao mesmo volume em garrafas de 500 ml.` : "";
+  const milliliters = [...cart].reduce((sum, [key, qty]) => sum + parseCartKey(key).volume * qty, 0);
+  if (count) totalCountEl.textContent += " · " + (milliliters < 1000 ? "500 ml" : (milliliters / 1000).toLocaleString("pt-BR") + " L");
   document.querySelectorAll(".add-button").forEach(button => { button.disabled = count >= maxCartCount; });
   listEl.replaceChildren();
-  if (!count) { const empty = document.createElement("li"); empty.className = "empty-cart"; empty.textContent = "Ainda não há itens no carrinho."; listEl.append(empty); }
+  if (!count) {
+    const empty = document.createElement("li");
+    empty.className = "empty-cart";
+    empty.innerHTML = '<img src="assets/images/ranking-laranja-acerola.png" alt=""><strong>Seu carrinho está vazio</strong><span>Escolha seu sabor favorito em 500 ml ou 1 L.</span>';
+    listEl.append(empty);
+  }
   else for (const [key, quantity] of cart) {
     const { flavor, volume } = parseCartKey(key);
     const item = document.createElement("li");
@@ -86,9 +113,16 @@ function renderCart() {
     const details = document.createElement("div");
     details.className = "cart-item-details";
     const label = document.createElement("strong");
-    label.textContent = `${flavor} · ${volume} ml`;
+    label.textContent = flavor;
+    const size = document.createElement("small");
+    size.className = "cart-size";
+    size.textContent = formatVolume(volume);
+    label.append(size);
     const price = document.createElement("span");
-    price.textContent = `${formatBRL(volumePrice(flavor, volume))} por garrafa`;
+    price.textContent = `${formatBRL(volumePrice(volume))} por garrafa`;
+    const lineTotal = document.createElement("b");
+    lineTotal.className = "line-total";
+    lineTotal.textContent = formatBRL(quantity * volumePrice(volume));
     details.append(label, price);
     const controls = document.createElement("div");
     controls.className = "quantity-controls";
@@ -96,7 +130,7 @@ function renderCart() {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = text;
-      button.setAttribute("aria-label", `${action} quantidade de ${flavor} de ${volume} ml`);
+      button.setAttribute("aria-label", `${action} quantidade de ${flavor} de ${formatVolume(volume)}`);
       button.disabled = change === 1 && count >= maxCartCount;
       button.addEventListener("click", () => {
         if (change === 1 && count >= maxCartCount) return;
@@ -114,24 +148,39 @@ function renderCart() {
     quantityLabel.className = "cart-item-quantity";
     quantityLabel.textContent = quantity;
     controls.insertBefore(quantityLabel, controls.lastElementChild);
-    item.append(image, details, controls);
+    const amount = document.createElement("div");
+    amount.className = "cart-amount";
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-line";
+    remove.textContent = "Remover";
+    remove.setAttribute("aria-label", `Remover todas as garrafas de ${flavor} de ${formatVolume(volume)}`);
+    remove.addEventListener("click", () => {
+      cart.delete(key);
+      saveCart();
+      renderCart();
+      (listEl.querySelector(".remove-line") || emptyCartLink).focus();
+    });
+    amount.append(lineTotal, remove);
+    item.append(image, details, controls, amount);
     listEl.append(item);
   }
-  totalEl.textContent = formatBRL(cartTotal());
+  totalEl.textContent = subtotal;
   window.dispatchEvent(new Event('cartchange'));
 }
 for (const button of document.querySelectorAll(".add-button")) {
   const flavor = button.dataset.flavor;
   const purchase = button.closest(".flavor-purchase");
-  const volume = purchase.querySelector("select");
+  const selectedSize = () => Number(purchase.querySelector("input:checked").value);
   const price = purchase.querySelector("[data-price-for]");
   const updatePrice = () => {
-    price.textContent = formatBRL(volumePrice(flavor, Number(volume.value)));
+    price.textContent = formatBRL(volumePrice(selectedSize()));
+    button.setAttribute("aria-label", `Adicionar ${flavor} de ${formatVolume(selectedSize())} ao carrinho por ${price.textContent}`);
   };
-  volume.addEventListener("change", updatePrice);
-  window.addEventListener("catalogready", updatePrice);
+  purchase.addEventListener("change", updatePrice);
+  updatePrice();
   button.addEventListener("click", () => {
-    const selectedVolume = Number(volume.value);
+    const selectedVolume = selectedSize();
     if (!volumes.has(selectedVolume)) return;
     const count = [...cart.values()].reduce((sum, current) => sum + current, 0);
     if (count >= maxCartCount) return;
@@ -139,7 +188,7 @@ for (const button of document.querySelectorAll(".add-button")) {
     cart.set(key, (cart.get(key) || 0) + 1);
     saveCart();
     renderCart();
-    cartLiveStatus.textContent = `${selectedVolume} ml de ${flavor} adicionados ao carrinho.`;
+    cartLiveStatus.textContent = `Adicionado ao carrinho: ${flavor} · ${formatVolume(selectedVolume)}.`;
   });
 }
 clearCartButton.addEventListener("click", () => {
@@ -150,6 +199,7 @@ clearCartButton.addEventListener("click", () => {
 });
 openCartButton.addEventListener("click", () => cartDialog.showModal());
 document.querySelector("#close-cart").addEventListener("click", () => cartDialog.close());
+document.querySelector("#cart-continue").addEventListener("click", () => emptyCartLink.click());
 emptyCartLink.addEventListener("click", () => cartDialog.close());
 cartDialog.addEventListener("click", event => {
   if (event.target === cartDialog) cartDialog.close();
@@ -159,7 +209,7 @@ finalizeButton.addEventListener("click", () => {
   const items = checkoutItems();
   try {
     const checkout = JSON.parse(sessionStorage.getItem("suquinhos-checkout-v1") || "null");
-    if (checkout?.pending) {
+    if (items.length && checkout?.pending) {
       window.location.assign("pages/pagamento.html");
       return;
     }
@@ -181,7 +231,7 @@ finalizeButton.addEventListener("click", () => {
 
   const orderLines = [...cart].map(([key, quantity]) => {
     const { flavor, volume } = parseCartKey(key);
-    return `• ${flavor}: ${quantity} × ${volume} ml (${formatBRL(volumePrice(flavor, volume))} por garrafa)`;
+    return `• ${flavor}: ${quantity} × ${formatVolume(volume)} (${formatBRL(volumePrice(volume))} por garrafa)`;
   });
   const message = [
     "Olá! Quero finalizar esta encomenda de Suquinhos Santos:",

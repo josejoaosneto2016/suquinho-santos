@@ -1,0 +1,82 @@
+#cardapio { scroll-margin-top: 104px; }
+#cardapio .section-heading { border: 0; padding: 0; justify-content: space-between; }
+#cardapio h2 { margin-top: 5px; color: var(--green-dark); }
+#cardapio .flavors { grid-template-columns: repeat(auto-fit,minmax(min(100%, 285px),1fr)); }
+#cardapio .flavor-card {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas: "image" "title" "description" "purchase";
+  gap: 9px;
+  padding: 0 18px 18px;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 8px 26px #263a1812;
+}
+#cardapio .fruit {
+  position: relative;
+  width: auto;
+  margin: 0 -18px 8px;
+  height: clamp(175px,19vw,224px);
+  border-radius: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #ffffff83 0 36%, transparent 36.5% 42%, #ffffff69 42.2% 42.6%, transparent 43%),
+    linear-gradient(125deg,var(--fruit-light),var(--fruit-color));
+  box-shadow: none;
+}
+#cardapio .fruit img {
+  position: absolute;
+  inset: 0;
+  padding: 8px;
+  filter: drop-shadow(0 9px 8px #80310024);
+}
+#cardapio h3 { font-size: clamp(1.3rem,1.8vw,1.55rem); }
+#cardapio .flavor-card > p { font-size: .94rem; line-height: 1.45; }
+#cardapio .flavor-purchase { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; padding-top: 14px; }
+.bottle-options {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.bottle-options legend { font-size: .83rem; font-weight: 700; padding: 0 0 9px; }
+.bottle-options label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: .85rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+.bottle-options input { grid-column: 2; grid-row: 1; width: 17px; height: 17px; margin: 0; accent-color: #126139; }
+.bottle-options strong { grid-column: 1/-1; font-size: 1.05rem; }
+.bottle-options label:has(:checked) {
+  border-color: var(--green-dark);
+  box-shadow: inset 0 0 0 1px var(--green-dark);
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+.bottle-options label:has(:focus-visible) { outline: 3px solid #ef992a; outline-offset: 2px; }
+#cardapio .add-button {
+  min-height: 50px;
+  border-radius: 14px;
+  padding-inline: 14px;
+  gap: 8px;
+  font-size: .95rem;
+  color: white;
+  background: linear-gradient(110deg,#164c2b,#07604c);
+}
+#cardapio .add-button strong { margin-left: auto; color: #ffdf98; }
+@media (prefers-reduced-motion: no-preference) {
+  #cardapio .fruit img, .bottle-options label { transition: transform .3s ease, background-color .2s ease; }
+  #cardapio .flavor-card:hover img { transform: scale(1.05); }
+  .bottle-options label:active { transform: scale(.96); }
+}

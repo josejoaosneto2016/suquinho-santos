@@ -73,6 +73,13 @@ function updateCheckout(){
  paymentBox.hidden=!pending;
  document.querySelector('#checkout-done').hidden=!completed;
  document.querySelector('#encomendar').hidden=Boolean(completed);
+ const steps=document.querySelectorAll('.pix-steps li');
+ const current=pending ? (receiptForm.elements.receipt.files.length ? 2 : 1) : 0;
+ steps.forEach((step,index)=>{
+  if(index===current)step.setAttribute('aria-current','step');
+  else step.removeAttribute('aria-current');
+ });
+ document.querySelector('#checkout-cycle').hidden=Boolean(pending);
  checkoutButton.disabled=busy||!catalog?.can_order||!cart?.items.length;
  if(pending){
   const order=pending.order;
@@ -83,9 +90,35 @@ function updateCheckout(){
   document.querySelector('#payment-delivery').textContent=dateBR(order.delivery_date);
   document.querySelector('#receipt-button').disabled=busy;
  }
- if(completed)document.querySelector('#completed-reference').textContent=completed.reference;
+ if(completed){
+  document.querySelector('#completed-reference').textContent=completed.reference;
+  const hasTotal=Number.isInteger(completed.total);
+  const hasDate=Boolean(completed.delivery && Number.isFinite(Date.parse(completed.delivery+'T12:00:00Z')));
+  document.querySelector('#receipt-total-row').hidden=!hasTotal;
+  document.querySelector('#receipt-date-row').hidden=!hasDate;
+  if(hasTotal)document.querySelector('#completed-total').textContent=brl(completed.total);
+  if(hasDate)document.querySelector('#completed-date').textContent=dateBR(completed.delivery);
+ }
 }
+function renderPixItems(items,products){
+ const box=document.querySelector('#pix-items');
+ box.replaceChildren();
+ const title=document.createElement('h2');
+ title.textContent='Resumo do pedido';
+ box.append(title);
+ for(const item of items){
+  const product=products.find(p=>p.id===item.product_id);
+  const row=document.createElement('p');
+  const amount=document.createElement('strong');
+  amount.textContent=brl(item.quantity*product.price_cents);
+  row.append(item.quantity+' × '+product.name,amount);
+  box.append(row);
+ }
+ box.hidden=false;
+}
+receiptForm.elements.receipt.addEventListener('change',updateCheckout);
 async function loadCatalog(){
+ document.querySelector('#pix-items').hidden=true;
  if(!cart?.items.length&&!pending&&!completed){
   document.querySelector('#checkout-cycle').textContent='';
   checkoutStatus.textContent='Adicione sucos ao carrinho e volte para finalizar a compra.';
@@ -98,6 +131,7 @@ async function loadCatalog(){
    const prices=new Map(catalog.products.map(product=>[product.id,product.price_cents]));
    if(cart.items.every(item=>prices.has(item.product_id))){
     cart.total=cart.items.reduce((total,item)=>total+prices.get(item.product_id)*item.quantity,0);
+    renderPixItems(cart.items,catalog.products);
     checkoutStatus.textContent='Total do pedido: '+brl(cart.total)+'. Entrega sem taxa.';
    }else{
     catalog.can_order=false;
@@ -136,8 +170,8 @@ checkoutForm.addEventListener('submit',async event=>{
  }finally{busy=false;updateCheckout();}
 });
 document.querySelector('#copy-pix').addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText(pending.order.pix_key);document.querySelector('#receipt-status').textContent='Chave copiada. Confira o nome do recebedor no seu banco.';}
- catch{document.querySelector('#payment-key').select();document.querySelector('#receipt-status').textContent='Selecione e copie a chave Pix acima.';}
+ try{await navigator.clipboard.writeText(pending.order.pix_key);document.querySelector('#copy-status').textContent='Chave copiada. Confira o nome do recebedor no seu banco.';}
+ catch{document.querySelector('#payment-key').select();document.querySelector('#copy-status').textContent='Selecione e copie a chave Pix acima.';}
 });
 receiptForm.addEventListener('submit',async event=>{
  event.preventDefault();if(busy||!pending)return;
@@ -156,18 +190,32 @@ receiptForm.addEventListener('submit',async event=>{
   // Repetir um upload concluído pode responder conflito. A confirmação valida o arquivo imutável no servidor.
   if(!sent.ok&&![400,409].includes(sent.status))throw new Error('O arquivo não foi enviado. Confira a conexão e tente novamente.');
   const result=await callApi('/api/orders/'+pending.order.id+'/receipt-complete',{receipt_id:uploadAttempt.receipt_id},headers);
-  completed={reference:result.reference};pending=null;attempt=null;uploadAttempt=null;persistAttempt();
+  completed={
+    reference:result.reference || pending.order.reference,
+    total:pending.order.total_cents,
+    delivery:pending.order.delivery_date
+  };pending=null;attempt=null;uploadAttempt=null;persistAttempt();
   try{sessionStorage.removeItem(cartSessionKey);}catch{}
   try{
    if(cart&&localStorage.getItem(cartStorageKey)===cart.cart)localStorage.removeItem(cartStorageKey);
   }catch{}
   cart=null;receiptForm.reset();updateCheckout();
   document.querySelector('#completed-title').focus({preventScroll:true});
-  document.querySelector('#checkout-done').scrollIntoView({behavior:'smooth'});
+  document.querySelector('#checkout-done').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  }catch(error){
   status.textContent=error.message||'Falha de conexão. Tente enviar de novo; não precisa fazer outro Pix.';
   if(error.code==='INVALID_FILE'){uploadAttempt=null;persistAttempt();}
  }finally{busy=false;updateCheckout();}
+});
+document.querySelector('#copy-reference').addEventListener('click',async()=>{
+ if(!completed?.reference)return;
+ const feedback=document.querySelector('#reference-feedback');
+ try{
+  await navigator.clipboard.writeText(String(completed.reference));
+  feedback.textContent='Protocolo copiado!';
+ }catch{
+  feedback.textContent='Selecione o protocolo acima e copie manualmente.';
+ }
 });
 document.querySelector('#new-order').addEventListener('click',()=>{
  completed=null;persistAttempt();

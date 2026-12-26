@@ -1,0 +1,112 @@
+#como-pedir {
+  background: radial-gradient(ellipse at 95% 0%, #297453, transparent 58%), linear-gradient(130deg,#103f29,#0c352b);
+  color: #fffdf6;
+}
+#como-pedir .eyebrow, #como-pedir h2 em { color: #ffcf7e; }
+#como-pedir h2 { margin-top: 10px; color: inherit; letter-spacing: -.035em; }
+#como-pedir .how-menu-link {
+  gap: 18px;
+  padding: 12px 20px;
+  background: #ffce76;
+  border-color: #ffdc99;
+  color: #303516;
+  box-shadow: 0 5px 16px #062e2266;
+}
+#como-pedir .how-menu-link:hover { background: #ffdf9f; }
+#como-pedir .how-menu-link span { font-size: 1.25rem; }
+#como-pedir li { border-top-width: 1px; padding: clamp(16px,1.8vw,24px); }
+#como-pedir li:not(:last-child) { color: #fffdf6; }
+#como-pedir .how-step { border-radius: 13px; width: 38px; height: 38px; }
+#como-pedir .how-step svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#como-pedir .how-day { text-transform: uppercase; letter-spacing: .13em; font-size: .72rem; }
+#como-pedir li p { line-height: 1.55; }
+@media (min-width: 920px) {
+  #como-pedir .how-step { width: 46px; height: 46px; margin-bottom: 8px; }
+  #como-pedir li { position: relative; }
+  #como-pedir .how-day { position: absolute; right: 20px; top: clamp(31px,3.5vw,40px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #como-pedir .how-step { transition: transform .25s ease; }
+  #como-pedir li:hover .how-step { transform: translateY(-3px) rotate(-6deg); }
+}
+#como-pedir .how-help {
+  display: grid;
+  align-items: start;
+  gap: 14px;
+  margin-top: 22px;
+  font-size: .94rem;
+}
+.how-help details, .deadline-help {
+  background: #ffffff0d;
+  border: 1px solid #ffffff38;
+  border-radius: 18px;
+}
+.how-help summary, .deadline-help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 78px;
+  padding: 14px 18px;
+  font-weight: 700;
+}
+.how-help summary { cursor: pointer; list-style: none; border-radius: inherit; }
+.how-help summary::-webkit-details-marker { display: none; }
+.how-help summary::after {
+  content: "";
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(#ffdb92 0 0) center / 14px 2px no-repeat,
+    linear-gradient(#ffdb92 0 0) center / 2px 14px no-repeat, #ffffff18;
+}
+.how-help details[open] summary::after { transform: rotate(45deg); }
+.how-help details:is([open],:hover) { background: #ffffff17; border-color: #ffda8d99; }
+#como-pedir .how-help p { margin: 0; padding: 0 18px 18px; color: #e3f3e8; line-height: 1.6; }
+.deadline-help { flex-wrap: wrap; }
+.deadline-help a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  background: #ffd184;
+  color: #143f2a;
+  font-size: .88rem;
+  text-decoration: none;
+}
+.deadline-help svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.deadline-help a:hover { background: #ffe1ab; box-shadow: 0 6px 15px #062c2570; }
+.how-help :is(summary,a):focus-visible { outline: 3px solid #ffeab9; outline-offset: 3px; }
+@media(min-width: 1000px) {
+  #como-pedir .how-help { grid-template-columns: 1fr 1.25fr; }
+}
+@media(max-width: 560px) {
+  .deadline-help a { width: 100%; }
+}
+@media(prefers-reduced-motion: no-preference) {
+  .how-help details, .how-help summary::after, .deadline-help a, .deadline-help a span {
+    transition: transform .25s ease, background-color .22s, border-color .22s, box-shadow .22s;
+  }
+  .how-help details::details-content {
+    interpolate-size: allow-keywords;
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: height .32s ease, opacity .25s ease, content-visibility .32s allow-discrete;
+  }
+  .how-help details[open]::details-content { height: auto; opacity: 1; }
+  .deadline-help a:hover { transform: translateY(-2px); }
+  .deadline-help a:hover span { transform: translate(2px,-2px); }
+  .deadline-help a:active { transform: scale(.96); }
+}

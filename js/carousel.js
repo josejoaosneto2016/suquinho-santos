@@ -37,3 +37,16 @@ const observer = new IntersectionObserver(entries => {
   if (mostVisible) setActiveSlide(slides.indexOf(mostVisible.target));
 }, { root: carousel, threshold: [0.55, 0.7, 0.9] });
 slides.forEach(slide => observer.observe(slide));
+
+carousel.querySelectorAll("[data-size]").forEach(link => {
+  link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const select = document.querySelector(link.hash + " input[value='" + link.dataset.size + "']");
+    if (!select) return;
+    select.checked = true;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    event.preventDefault();
+    document.querySelector(link.hash).scrollIntoView({ block: "start" });
+    select.focus({ preventScroll: true });
+  });
+});

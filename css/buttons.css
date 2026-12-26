@@ -1,0 +1,36 @@
+/* Movimento comum aos botões das três páginas. */
+:is(button, .button, [role="button"], .admin-link, .family-top, .store-links a, .rank-choice) {
+  transition: translate 180ms ease-out, scale 180ms ease-out,
+    background-color 180ms, border-color 180ms, box-shadow 180ms !important;
+}
+
+/* Substitui os efeitos individuais definidos nas folhas de cada página. */
+:is(button, .button, [role="button"], .admin-link, .family-top, .store-links a, .rank-choice):is(:hover, :active, :focus-visible) {
+  transform: none !important;
+  filter: none !important;
+}
+
+:is(button, .button, [role="button"], .admin-link, .family-top, .store-links a, .rank-choice) :is(svg, .rank-arrow) {
+  animation: none !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (pointer: fine) {
+    :is(button, .button, [role="button"], .admin-link, .family-top, .store-links a, .rank-choice):not(:disabled, [aria-disabled="true"]):hover {
+      translate: 0 -3px;
+    }
+  }
+
+  :is(button, .button, [role="button"], .admin-link, .family-top, .store-links a, .rank-choice):not(:disabled, [aria-disabled="true"]):active {
+    translate: 0 1px;
+    scale: .97;
+    transition-duration: 90ms !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(button, .button, [role="button"], .admin-link, .family-top, .store-links a, .rank-choice) {
+    transition: none !important;
+  }
+}
