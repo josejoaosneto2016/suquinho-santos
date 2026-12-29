@@ -1,5 +1,81 @@
 #cardapio { scroll-margin-top: 104px; }
-#cardapio .section-heading { border: 0; padding: 0; justify-content: space-between; }
+#cardapio .section-heading {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: linear-gradient(120deg, var(--green-soft), var(--surface) 65%);
+}
+
+#cardapio .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--green-dark);
+}
+
+#cardapio .eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--orange);
+}
+
+.menu-intro {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: .96rem;
+}
+
+.volume-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 330px);
+  padding: 14px 0 0;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-align: center;
+  overflow: hidden;
+}
+
+.volume-comparison p {
+  margin: 0;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+.volume-comparison p:first-child {
+  border-right: 1px solid var(--line);
+}
+
+.volume-comparison p:not(.volume-saving) strong {
+  display: block;
+  font-size: 1.4rem;
+  color: var(--ink);
+}
+
+.volume-comparison .volume-saving {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  padding: 7px;
+  background: #ffdf94;
+  color: #683900;
+}
+
+@media (max-width: 830px) {
+  #cardapio .section-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .volume-comparison { width: 100%; }
+}
 #cardapio h2 { margin-top: 5px; color: var(--green-dark); }
 #cardapio .flavors { grid-template-columns: repeat(auto-fit,minmax(min(100%, 285px),1fr)); }
 #cardapio .flavor-card {
@@ -82,13 +158,6 @@
   #cardapio .flavor-card:hover { box-shadow: 0 14px 34px #263a1826; }
   #cardapio .flavor-card:hover img { transform: scale(1.05); }
   .bottle-options label:active { transform: scale(.96); }
-}
-
-#cardapio .price-note {
-  background: #fff0ce;
-  color: #774000;
-  padding: 8px 16px;
-  text-wrap: balance;
 }
 
 #cardapio .flavor-orange { --fruit-light: #ffebac; --fruit-color: #ffac32; }
