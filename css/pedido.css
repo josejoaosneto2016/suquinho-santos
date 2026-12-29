@@ -14,8 +14,65 @@
 }
 #como-pedir .how-menu-link:hover { background: #ffdf9f; }
 #como-pedir .how-menu-link span { font-size: 1.25rem; }
-#como-pedir li { border-top-width: 1px; padding: clamp(16px,1.8vw,24px); }
-#como-pedir li:not(:last-child) { color: #fffdf6; }
+#como-pedir li { padding: clamp(16px,1.6vw,22px); }
+#como-pedir .how-intro {
+  margin: 12px 0 0;
+  color: #e0f3e6;
+  font-size: 1rem;
+}
+
+#como-pedir li {
+  --step-accent: #ed9f39;
+  --step-tint: #ffedca;
+  background: var(--surface);
+  color: var(--ink);
+  border: 0;
+  border-top: 4px solid var(--step-accent);
+  box-shadow: 0 8px 22px #04281c30;
+}
+
+#como-pedir li:nth-child(2) { --step-accent: #71bd8e; --step-tint: #dcf4df; }
+#como-pedir li:nth-child(3) { --step-accent: #41b7ad; --step-tint: #d6f5f0; }
+#como-pedir li:last-child { --step-accent: #ffcc74; background: #fff0d1; color: #153f2b; }
+#como-pedir li .how-step {
+  background: var(--step-tint);
+  color: #153f2b;
+  border: 0;
+}
+#como-pedir li:last-child .how-step { background: #164b32; color: white; }
+#como-pedir li .how-day { color: var(--green-dark); }
+#como-pedir li p { color: var(--muted); }
+#como-pedir li:last-child :is(.how-day, p) { color: #36513c; }
+#como-pedir li strong { font-size: 1.2rem; }
+
+.how-options, #como-pedir li .how-note {
+  grid-column: 1 / -1;
+  margin: 10px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: .92rem;
+}
+
+.how-options div {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.how-options div + div { margin-top: 6px; }
+.how-options dd { margin: 0; font-weight: 700; color: var(--green-dark); }
+#como-pedir li .how-note { color: var(--green-dark); font-weight: 700; }
+#como-pedir li:last-child .how-note { border-color: #dcbf89; color: #164b32; }
+
+@media (max-width: 919px) {
+  #como-pedir li p { grid-column: 1 / -1; }
+  #como-pedir li strong { margin-bottom: 6px; }
+}
+
+@media (max-width: 609px) {
+  #como-pedir .how-menu-link { width: 100%; justify-content: center; }
+  #como-pedir .how-heading { align-items: stretch; }
+}
 #como-pedir .how-step { border-radius: 13px; width: 38px; height: 38px; }
 #como-pedir .how-step svg {
   width: 23px;
@@ -27,11 +84,12 @@
   stroke-linejoin: round;
 }
 #como-pedir .how-day { text-transform: uppercase; letter-spacing: .13em; font-size: .72rem; }
-#como-pedir li p { line-height: 1.55; }
+#como-pedir li p { line-height: 1.55; font-size: .98rem; }
 @media (min-width: 920px) {
   #como-pedir .how-step { width: 46px; height: 46px; margin-bottom: 8px; }
-  #como-pedir li { position: relative; }
-  #como-pedir .how-day { position: absolute; right: 20px; top: clamp(31px,3.5vw,40px); }
+  #como-pedir li { position: relative; grid-template-rows: auto auto 1fr auto; }
+  #como-pedir li .how-note, #como-pedir .how-options { min-height: 70px; }
+  #como-pedir .how-day { position: absolute; right: 20px; top: clamp(31px,3.2vw,38px); }
 }
 @media (prefers-reduced-motion: no-preference) {
   #como-pedir .how-step { transition: transform .25s ease; }
