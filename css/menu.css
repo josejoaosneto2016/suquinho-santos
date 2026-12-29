@@ -8,7 +8,7 @@
   grid-template-rows: auto auto 1fr auto;
   grid-template-areas: "image" "title" "description" "purchase";
   gap: 9px;
-  padding: 0 18px 18px;
+  padding: 0 20px 20px;
   overflow: hidden;
   border-radius: 24px;
   box-shadow: 0 8px 26px #263a1812;
@@ -16,22 +16,23 @@
 #cardapio .fruit {
   position: relative;
   width: auto;
-  margin: 0 -18px 8px;
+  margin: 0 -20px 12px;
   height: clamp(175px,19vw,224px);
   border-radius: 0;
   overflow: hidden;
-  background: radial-gradient(circle at center, #ffffff83 0 36%, transparent 36.5% 42%, #ffffff69 42.2% 42.6%, transparent 43%),
+  background: radial-gradient(ellipse at 50% 105%, #fff9 0 26%, transparent 65%),
     linear-gradient(125deg,var(--fruit-light),var(--fruit-color));
   box-shadow: none;
 }
 #cardapio .fruit img {
   position: absolute;
   inset: 0;
-  padding: 8px;
-  filter: drop-shadow(0 9px 8px #80310024);
+  padding: 12px 8px 10px;
+  mix-blend-mode: multiply;
+
 }
 #cardapio h3 { font-size: clamp(1.3rem,1.8vw,1.55rem); }
-#cardapio .flavor-card > p { font-size: .94rem; line-height: 1.45; }
+#cardapio .flavor-card > p { font-size: .98rem; line-height: 1.45; }
 #cardapio .flavor-purchase { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; padding-top: 14px; }
 .bottle-options {
   display: grid;
@@ -52,12 +53,12 @@
   border: 1px solid var(--line);
   border-radius: 14px;
   cursor: pointer;
-  font-size: .85rem;
+  font-size: .91rem;
   font-weight: 650;
   color: var(--ink);
 }
 .bottle-options input { grid-column: 2; grid-row: 1; width: 17px; height: 17px; margin: 0; accent-color: #126139; }
-.bottle-options strong { grid-column: 1/-1; font-size: 1.05rem; }
+.bottle-options strong { grid-column: 1/-1; font-size: 1.14rem; }
 .bottle-options label:has(:checked) {
   border-color: var(--green-dark);
   box-shadow: inset 0 0 0 1px var(--green-dark);
@@ -70,13 +71,62 @@
   border-radius: 14px;
   padding-inline: 14px;
   gap: 8px;
-  font-size: .95rem;
+  font-size: clamp(.85rem, 1.1vw, 1rem);
   color: white;
   background: linear-gradient(110deg,#164c2b,#07604c);
 }
 #cardapio .add-button strong { margin-left: auto; color: #ffdf98; }
 @media (prefers-reduced-motion: no-preference) {
   #cardapio .fruit img, .bottle-options label { transition: transform .3s ease, background-color .2s ease; }
+  #cardapio .flavor-card { transition: box-shadow .3s ease; }
+  #cardapio .flavor-card:hover { box-shadow: 0 14px 34px #263a1826; }
   #cardapio .flavor-card:hover img { transform: scale(1.05); }
   .bottle-options label:active { transform: scale(.96); }
+}
+
+#cardapio .price-note {
+  background: #fff0ce;
+  color: #774000;
+  padding: 8px 16px;
+  text-wrap: balance;
+}
+
+#cardapio .flavor-orange { --fruit-light: #ffebac; --fruit-color: #ffac32; }
+#cardapio .flavor-mix { --fruit-light: #ffdfac; --fruit-color: #ff8760; }
+#cardapio .flavor-acerola { --fruit-light: #ffdce1; --fruit-color: #ff7985; }
+
+#cardapio .fruit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 32%, #fff8 0 5px, transparent 6px),
+    radial-gradient(circle at 19% 17%, #fff9 0 2px, transparent 3px),
+    radial-gradient(circle at 84% 25%, #fff6 0 9px, transparent 10px),
+    radial-gradient(circle at 91% 44%, #fff9 0 3px, transparent 4px),
+    radial-gradient(circle at 10% 78%, #fff6 0 12px, transparent 13px),
+    radial-gradient(circle at 87% 81%, #fff7 0 5px, transparent 6px);
+}
+
+#cardapio .fruit::after {
+  content: "";
+  position: absolute;
+  inset: 12% 14% -20%;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 70%, #8226072e, transparent 42%), #ffffff60;
+}
+
+#cardapio .fruit img { z-index: 1; }
+#cardapio h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); }
+#cardapio .bottle-options label { padding: 12px; }
+#cardapio .bottle-options label:hover { border-color: var(--green); }
+#cardapio .bottle-options label:has(:checked) { background: #e2f4e7; }
+#cardapio .add-button { min-height: 54px; }
+
+@media (max-width: 599px) {
+  #cardapio .fruit { height: clamp(190px, 56vw, 240px); }
+  #cardapio .flavor-card { padding-inline: 16px; }
+  #cardapio .fruit { margin-inline: -16px; }
+  #cardapio .add-button { padding-inline: 10px; gap: 6px; }
 }
